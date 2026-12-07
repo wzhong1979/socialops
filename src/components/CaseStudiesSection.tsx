@@ -1,3 +1,4 @@
+import { CONTACT_URL } from '../data/contact';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -16,10 +17,6 @@ import {
 } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ClientLogoMark, type ClientLogoId } from './ClientLogoMark';
-
-interface CaseStudiesSectionProps {
-  onConsultWithCase: (contextNote: string) => void;
-}
 
 interface MatchedScreenshotItem {
   id: string;
@@ -987,9 +984,7 @@ const CASE_MEDIA_MAP: Record<string, CaseMediaConfig> = {
   },
 };
 
-export function CaseStudiesSection({
-  onConsultWithCase,
-}: CaseStudiesSectionProps) {
+export function CaseStudiesSection() {
   const { lang, t } = useLanguage();
 
   const showcaseCases = CASE_SHOWCASE_IDS.map((id) =>
@@ -1019,7 +1014,7 @@ export function CaseStudiesSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-center gap-4 text-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
               {t('全 10 组客户实测矩阵案例集', 'All 10 Verified Client Matrix Showcases')}
@@ -1118,20 +1113,13 @@ export function CaseStudiesSection({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    onConsultWithCase(
-                      lang === 'zh'
-                        ? `参考案例：${activeCase.client}（${activeCase.platformSummary}）`
-                        : `Reference Case: ${media.clientEn} (${media.platformSummaryEn})`
-                    )
-                  }
+                <a
+                  href={CONTACT_URL}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B82F6] whitespace-nowrap shrink-0"
                 >
                   <span>{t('按此方案部署', 'Deploy Blueprint')}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                </a>
               </div>
             </div>
 
@@ -1352,21 +1340,13 @@ export function CaseStudiesSection({
               >
                 {t('关闭', 'Close')}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const note =
-                    lang === 'zh'
-                      ? `参考案例：${activeCase.client}（${activeCase.platformSummary}）`
-                      : `Reference Case: ${media.clientEn} (${media.platformSummaryEn})`;
-                  setLightboxOpen(false);
-                  onConsultWithCase(note);
-                }}
+              <a
+                href={CONTACT_URL}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6]"
               >
                 {t('按此方案部署', 'Deploy This Blueprint')}
                 <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              </a>
             </div>
           </div>
         </div>

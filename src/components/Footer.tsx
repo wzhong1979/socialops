@@ -1,3 +1,4 @@
+import { CONTACT_URL } from '../data/contact';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function Footer() {
@@ -36,7 +37,7 @@ export function Footer() {
           <a href="#pricing" className="hover:text-white">
             {t('套餐方案', 'Pricing')}
           </a>
-          <a href="#consultation" className="hover:text-white">
+          <a href={CONTACT_URL} className="hover:text-white">
             {t('预约演示', 'Book Demo')}
           </a>
         </div>

@@ -1,3 +1,4 @@
+import { CONTACT_URL } from '../data/contact';
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -11,10 +12,6 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { ClientLogoMark, type ClientLogoId } from './ClientLogoMark';
 import { MatrixMotionDiagram } from './MatrixMotionDiagram';
-
-interface HeroSectionProps {
-  onConsultClick: () => void;
-}
 
 const FEATURED_LOGOS: {
   id: ClientLogoId;
@@ -84,7 +81,7 @@ const FEATURED_LOGOS: {
   },
 ];
 
-export function HeroSection({ onConsultClick }: HeroSectionProps) {
+export function HeroSection() {
   const { lang, t } = useLanguage();
   const [liveViews, setLiveViews] = useState(15028416320);
 
@@ -212,14 +209,13 @@ export function HeroSection({ onConsultClick }: HeroSectionProps) {
 
           {/* Centered CTA Pair */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-            <button
-              type="button"
-              onClick={onConsultClick}
+            <a
+              href={CONTACT_URL}
               className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#3B82F6]"
             >
               {t('预约演示与试运行', 'Book Live Demo')}
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
 
             <a
               href="#dashboard"

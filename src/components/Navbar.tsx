@@ -1,17 +1,15 @@
+import { CONTACT_URL } from '../data/contact';
 import { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-interface NavbarProps {
-  onConsultClick: () => void;
-}
-
-export function Navbar({ onConsultClick }: NavbarProps) {
+export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
     { href: '#platforms', label: t('平台覆盖', 'Platforms') },
+    { href: '#workflow', label: t('内容工作流', 'Workflow') },
     { href: '#dashboard', label: t('系统界面', 'Console') },
     { href: '#cases', label: t('客户案例', 'Cases') },
     { href: '#pricing', label: t('套餐方案', 'Pricing') },
@@ -80,13 +78,12 @@ export function Navbar({ onConsultClick }: NavbarProps) {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onConsultClick}
+          <a
+            href={CONTACT_URL}
             className="hidden cursor-pointer rounded-md bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#3B82F6] md:inline-flex"
           >
             {t('预约演示', 'Book Demo')}
-          </button>
+          </a>
 
           <button
             type="button"
@@ -112,16 +109,13 @@ export function Navbar({ onConsultClick }: NavbarProps) {
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onConsultClick();
-              }}
+            <a
+              href={CONTACT_URL}
+              onClick={() => setMobileMenuOpen(false)}
               className="mt-2 w-full cursor-pointer rounded-md bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"
             >
               {t('预约演示', 'Book Demo')}
-            </button>
+            </a>
           </nav>
         </div>
       )}

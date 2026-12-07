@@ -1,3 +1,4 @@
+import { CONTACT_URL } from '../data/contact';
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -21,10 +22,6 @@ import {
 } from 'lucide-react';
 import { PLATFORM_CARDS } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
-
-interface PlatformCardsSectionProps {
-  onSelectPlatform: (platformName: string) => void;
-}
 
 type LifecycleStageId = 'design' | 'nurture' | 'publish' | 'review';
 
@@ -456,9 +453,7 @@ const PLATFORM_DETAILS: Record<string, PlatformData> = {
 // 6 symmetric node anchor X coordinates matching lg:grid-cols-6 centers inside viewBox 0..1200
 const NODE_ANCHORS_X = [100, 300, 500, 700, 900, 1100];
 
-export function PlatformCardsSection({
-  onSelectPlatform,
-}: PlatformCardsSectionProps) {
+export function PlatformCardsSection() {
   const { lang, t } = useLanguage();
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(true);
@@ -485,7 +480,7 @@ export function PlatformCardsSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-center gap-4 text-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
               {t('全生命周期矩阵运营 · 中心调度连线', 'Full-Lifecycle Matrix · Central Command Routing')}
@@ -501,7 +496,7 @@ export function PlatformCardsSection({
           <button
             type="button"
             onClick={() => setAutoAdvance((prev) => !prev)}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-lg border border-white/[0.12] bg-white/[0.03] px-3 py-2 text-xs font-medium text-white/80 hover:border-white/[0.25] hover:text-white sm:self-auto"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.03] px-3 py-2 text-xs font-medium text-white/80 hover:border-white/[0.25] hover:text-white"
           >
             {autoAdvance ? (
               <Pause className="h-3.5 w-3.5 text-emerald-400" />
@@ -862,17 +857,14 @@ export function PlatformCardsSection({
                 </div>
 
                 {/* Bottom Action */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectPlatform(card.name);
-                  }}
+                <a
+                  href={CONTACT_URL}
+                  onClick={(event) => event.stopPropagation()}
                   className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1 border-t border-white/[0.07] pt-2.5 text-[11px] font-semibold text-white/75 transition-colors hover:text-[#60A5FA]"
                 >
                   <span>{t('配置该端', 'Configure')}</span>
                   <ArrowUpRight className="h-3 w-3" />
-                </button>
+                </a>
               </div>
             );
           })}
@@ -910,14 +902,13 @@ export function PlatformCardsSection({
             <span className="hidden text-white/45 xl:inline">
               {focusedCard.realHandleSample}
             </span>
-            <button
-              type="button"
-              onClick={() => onSelectPlatform(focusedCard.name)}
+            <a
+              href={CONTACT_URL}
               className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[#60A5FA] hover:text-white whitespace-nowrap"
             >
               {t(`部署 ${focusedPlatformData.shortName} 节点`, `Deploy ${focusedPlatformData.shortName}`)}
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

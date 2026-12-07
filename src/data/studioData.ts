@@ -142,13 +142,10 @@ export interface ClientOverviewRow {
 
 export interface PricingTier {
   id: string;
-  name: string;
-  tagline: string;
-  priceMonthly: string;
-  scaleLimit: string;
-  popular?: boolean;
-  features: string[];
-  ctaText: string;
+  name: { zh: string; en: string };
+  accounts: number;
+  members: number | null;
+  monthlyCny: number;
 }
 
 export interface FaqItem {
@@ -1123,51 +1120,9 @@ export const ALL_CLIENT_MATRIX_ROWS: ClientOverviewRow[] = [
 ];
 
 export const PRICING_PLANS: PricingTier[] = [
-  {
-    id: 'starter-matrix',
-    name: '小规模验证版',
-    tagline: '适合品牌冷启动，先用 5–10 个账号跑通发片与选品节奏',
-    priceMonthly: '¥2,980',
-    scaleLimit: '最多接入 10 个社媒账号（全平台通用）',
-    features: [
-      '接入 TikTok / IG / X / YT / FB / Reddit / Threads 任意 10 个账号',
-      '营销助手：输入品牌与对标号自动生成周计划与脚本',
-      '全套 12 类视频模板与按账号隔离的团队素材库',
-      '月/周/列表发布日历与自动化暖号任务执行日志',
-      '按账号维度查看粉丝、互动与视频观看次数变化',
-    ],
-    ctaText: '申请小规模验证开通',
-  },
-  {
-    id: 'growth-matrix',
-    name: '团队矩阵版',
-    tagline: '适合跨境品类卖家与出海 App，多组垂直人设并发放量',
-    priceMonthly: '¥7,800',
-    scaleLimit: '最多接入 50 个社媒账号 · 多成员协同',
-    popular: true,
-    features: [
-      '最多管理 50 个跨平台账号（支持类似 DecorLife / Pixverse / 汽配矩阵）',
-      'AI 智能参考筛选：自动过滤真人贴并按爆款结构生成全新画面',
-      '支持 AI 数字人口播批量生产，免海外实拍直出多语言内容',
-      '团队数据隔离：登录凭证仅本团队可见 + 异常风控自动暂停保护',
-      '发后维护任务链：自动检查链接、置顶引导评论与排期兜底',
-    ],
-    ctaText: '预约团队矩阵演示',
-  },
-  {
-    id: 'enterprise-cluster',
-    name: '百号集群 & 独立设备定制版',
-    tagline: '适合百号级声量矩阵、集团化出海与一机一号物理托管需求',
-    priceMonthly: '定制报价',
-    scaleLimit: '100+ 账号并发 · 可选独立实体 iPhone 集群托管',
-    features: [
-      '支持 99+ 账号同工作区并发运营与千次级日常活跃任务调度',
-      '可选配「一机一号」独立实体 iPhone 托管与 Live 实时屏幕诊断',
-      '定制 AI 行业筛选规则与专属品牌数字人形象训练',
-      '专属客户成功经理协助规划首月账号拆解与冷启动爬坡',
-    ],
-    ctaText: '联系定制百号集群方案',
-  },
+  { id: 'personal', name: { zh: '个人版', en: 'Personal' }, accounts: 5, members: 1, monthlyCny: 199 },
+  { id: 'team', name: { zh: '团队版', en: 'Team' }, accounts: 20, members: 5, monthlyCny: 899 },
+  { id: 'enterprise', name: { zh: '企业版', en: 'Enterprise' }, accounts: 100, members: null, monthlyCny: 3999 },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [

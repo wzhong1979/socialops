@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   ArrowDownRight,
@@ -21,8 +21,6 @@ import {
   FolderOpen,
   HelpCircle,
   LayoutDashboard,
-  Lock,
-  Monitor,
   Play,
   Plus,
   RefreshCw,
@@ -30,7 +28,6 @@ import {
   Send,
   Settings,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   TrendingUp,
   Users,
@@ -217,7 +214,7 @@ export function LiveDashboardSection() {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<ConsoleTabId>('overview');
   const [workspaceMode, setWorkspaceMode] = useState<'team1' | 'cluster99'>('team1');
-  const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [isMobilePreview, setIsMobilePreview] = useState(() => window.matchMedia('(max-width: 639px)').matches);
   const [showLoginView, setShowLoginView] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -233,7 +230,14 @@ export function LiveDashboardSection() {
   const [analyticsRange, setAnalyticsRange] = useState<'7d' | 'lifetime' | 'empty'>('7d');
   const [exportedNote, setExportedNote] = useState(false);
 
-  const isMobilePreview = viewportMode === 'mobile';
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)');
+    const updateLayout = () => setIsMobilePreview(query.matches);
+    updateLayout();
+    query.addEventListener('change', updateLayout);
+    return () => query.removeEventListener('change', updateLayout);
+  }, []);
+
   const activeAccountsValue = workspaceMode === 'team1' ? '9/9' : '99/99';
   const workspaceLabel = workspaceMode === 'team1' ? 'Matrix team 1' : 'X Buzz Cluster (99)';
 
@@ -300,72 +304,21 @@ export function LiveDashboardSection() {
       className="border-b border-white/[0.08] bg-[#06030d] py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Authentic SaaS Preview Controls */}
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
-              {t('Matrix SaaS 工作台真实界面', 'Matrix SaaS Workspace Preview')}
-            </p>
-            <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              {t(
-                '从运营总览、项目会话到数据分析 · 全链路一屏掌控',
-                'Control Room, Campaigns Agent & Analytics in One Workspace'
-              )}
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Viewport Switcher: Desktop vs Mobile 390x844 (PDF p.7) */}
-            <div className="flex items-center rounded-lg border border-white/[0.12] bg-white/[0.03] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setViewportMode('desktop')}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                  viewportMode === 'desktop'
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-white/65 hover:text-white'
-                }`}
-              >
-                <Monitor className="h-3.5 w-3.5" />
-                {t('桌面端工作台', 'Desktop')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewportMode('mobile')}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                  viewportMode === 'mobile'
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-white/65 hover:text-white'
-                }`}
-              >
-                <Smartphone className="h-3.5 w-3.5" />
-                {t('移动端 390×844', 'Mobile 390×844')}
-              </button>
-            </div>
-
-            {/* Login Entrance Toggle (PDF p.2) */}
-            <button
-              type="button"
-              onClick={() => setShowLoginView((prev) => !prev)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                showLoginView
-                  ? 'border-[#5EEAD4]/50 bg-[#0F766E]/25 text-[#9AE9F2]'
-                  : 'border-white/[0.12] bg-white/[0.03] text-white/75 hover:text-white'
-              }`}
-            >
-              <Lock className="h-3.5 w-3.5" />
-              {showLoginView
-                ? t('返回工作台', 'Return to Workspace')
-                : t('查看登录入口', 'Control Room Login')}
-            </button>
-          </div>
-        </div>
+        <header className="mx-auto max-w-5xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
+            {t('Matrix SaaS 工作台真实界面', 'Matrix SaaS Workspace Preview')}
+          </p>
+          <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            {t(
+              '从运营总览、项目会话到数据分析 · 全链路一屏掌控',
+              'Control Room, Campaigns Agent & Analytics in One Workspace'
+            )}
+          </h2>
+        </header>
 
         {/* Authentic Matrix SaaS Container — Uniform Fixed Height Across All Tabs & Views */}
         <div
-          className={`mx-auto mt-8 h-[760px] overflow-hidden rounded-xl border border-white/[0.15] shadow-[0_28px_90px_rgba(0,0,0,0.75)] transition-all ${
-            isMobilePreview ? 'max-w-[390px]' : 'w-full'
-          }`}
+          className="mx-auto mt-8 h-[760px] w-full overflow-hidden rounded-xl border border-white/[0.15] shadow-[0_28px_90px_rgba(0,0,0,0.75)]"
         >
           {showLoginView ? (
             /* === PDF PAGE 2: AUTHENTIC SPLIT LOGIN / CONTROL ROOM === */
