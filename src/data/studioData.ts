@@ -74,6 +74,7 @@ export interface CalendarScheduleItem {
   account: string;
   platform: string;
   title: string;
+  titleEn?: string;
   time: string;
   state: '成功' | '已安排';
 }
@@ -591,6 +592,7 @@ export const CALENDAR_SCHEDULES: CalendarScheduleItem[] = [
     account: '@staysomewherebeautiful',
     platform: 'TikTok',
     title: 'AI 悬崖民宿日落改造前后对比',
+    titleEn: 'AI Cliffside Stay · Sunset Before/After',
     time: '09:30 EST',
     state: '成功',
   },
@@ -600,6 +602,7 @@ export const CALENDAR_SCHEDULES: CalendarScheduleItem[] = [
     account: '@thequietaddress',
     platform: 'Instagram',
     title: '静奢极简客厅 3 套材质方案',
+    titleEn: 'Quiet-Luxury Living Room · 3 Material Palettes',
     time: '11:00 EST',
     state: '成功',
   },
@@ -609,6 +612,7 @@ export const CALENDAR_SCHEDULES: CalendarScheduleItem[] = [
     account: '@dr.ethanpcoshormonehelp',
     platform: 'TikTok',
     title: '数字人科普：PCOS 作息与饮食误区',
+    titleEn: 'AI Avatar Guide: PCOS Sleep & Nutrition Myths',
     time: '13:15 EST',
     state: '成功',
   },

@@ -58,8 +58,8 @@ const LIFECYCLE_STAGES: LifecycleStage[] = [
     humanFullEn: 'Set value props & channel mix',
     kpiZh: '100% 防串号隔离',
     kpiEn: '100% Isolated Matrix',
-    dispatchZh: '规划蓝图已下发至 6 端账号节点',
-    dispatchEn: 'Blueprint dispatched to 6 platform nodes',
+    dispatchZh: '规划蓝图已下发至 6 组节点（覆盖 7 大平台）',
+    dispatchEn: 'Blueprint dispatched across 6 nodes (7 platforms)',
     accent: '#60A5FA',
     icon: Compass,
   },
@@ -400,9 +400,9 @@ const PLATFORM_DETAILS: Record<string, PlatformData> = {
   'reddit-threads': {
     icon: Bot,
     shortName: 'Reddit / Threads',
-    roleEn: 'Community Discussions & Trust',
-    accountsZh: '45 社区号',
-    accountsEn: '45 Accts',
+    roleEn: 'Community Dual-Platform (Reddit + Threads)',
+    accountsZh: '45 社区双端号',
+    accountsEn: '45 Dual-App Accts',
     resultZh: '6 端同台账',
     resultEn: '6-App Sync',
     stages: {
@@ -626,22 +626,22 @@ export function PlatformCardsSection() {
                 {t(activeStage.detailZh, activeStage.detailEn)}
               </p>
 
-              <div className="mt-3.5 grid gap-2 border-t border-white/[0.08] pt-3 sm:grid-cols-2">
-                <div className="flex items-center gap-2 text-xs">
+              <div className="mt-3.5 grid gap-2.5 border-t border-white/[0.08] pt-3 sm:grid-cols-2">
+                <div className="flex items-start gap-2 text-xs leading-relaxed">
                   <Cpu
-                    className="h-3.5 w-3.5 shrink-0"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
                     style={{ color: activeStage.accent }}
                   />
-                  <span className="truncate text-white/90">
+                  <span className="text-white/90">
                     <strong className="mr-1 font-semibold text-white/50">
                       {t('机器', 'Auto')}
                     </strong>
                     {t(activeStage.autoFullZh, activeStage.autoFullEn)}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs">
-                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                  <span className="truncate text-white/75">
+                <div className="flex items-start gap-2 text-xs leading-relaxed">
+                  <SlidersHorizontal className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <span className="text-white/75">
                     <strong className="mr-1 font-semibold text-emerald-400">
                       {t('人工', 'Tune')}
                     </strong>
@@ -657,7 +657,7 @@ export function PlatformCardsSection() {
                 <div className="flex items-center justify-between text-[11px] text-white/50">
                   <span>{t('当前中心指令流向', 'Active Dispatch Flow')}</span>
                   <span className="font-semibold tabular-nums" style={{ color: activeStage.accent }}>
-                    {t('6 端集群同步', '6 Nodes Synced')}
+                    {t('6 组节点 · 7 大平台', '6 Nodes · 7 Platforms')}
                   </span>
                 </div>
                 <div className="mt-3 space-y-2">
@@ -667,7 +667,7 @@ export function PlatformCardsSection() {
                       done: true,
                     },
                     {
-                      label: t('2. 拆解至 6 大平台节点', '2. Dispatched to 6 channels'),
+                      label: t('2. 拆解至 6 组节点（7 大平台）', '2. Dispatched to 6 nodes (7 apps)'),
                       done: true,
                     },
                     {

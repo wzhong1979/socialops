@@ -118,7 +118,7 @@ export function PricingSection() {
                 </dl>
               </> : <p className="text-amber-200">{t('请输入有效的非负整数数量以计算报价。','Enter a valid whole-number quantity of zero or more to calculate the estimate.')}</p>}
             </div>
-            <a href={CONTACT_URL} className="mt-6 inline-flex w-fit rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3B82F6]">{t('支付', 'Pay')}</a>
+            <a href={CONTACT_URL} className="mt-6 inline-flex w-fit rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3B82F6]">{t('按此配置预约开通', 'Request This Plan')}</a>
           </div>
         </div>
 

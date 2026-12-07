@@ -22,6 +22,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title =
+      lang === 'zh'
+        ? 'Matrix — 多平台社媒矩阵运营平台'
+        : 'Matrix — Multi-Platform Social Matrix Operations';
   }, [lang]);
 
   const toggleLang = () => {

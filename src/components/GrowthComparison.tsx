@@ -17,7 +17,7 @@ const criteria = [
 
 const products = [
   {
-    name: 'SocialOps / Matrix', url: '#pricing', price: startingPrice,
+    name: 'Matrix', url: '#pricing', price: startingPrice,
     billing: ['每月 · 5 个账号', 'per month · 5 accounts'],
     features: [
       [['300+ 视频模板', '300+ video templates'], ['对话生成素材', 'Create media in chat']],

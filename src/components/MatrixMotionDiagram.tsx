@@ -841,6 +841,18 @@ export function MatrixMotionDiagram() {
                 ) : (
                   node.label && (
                     <g>
+                      <rect
+                        x="-56"
+                        y={node.labelPos === 'top' ? -(dynamicR + 28) : dynamicR + 3}
+                        width="112"
+                        height="25"
+                        rx="6"
+                        fill="#08040f"
+                        fillOpacity="0.82"
+                        stroke={node.color}
+                        strokeOpacity="0.28"
+                        strokeWidth="0.7"
+                      />
                       <text
                         x="0"
                         y={node.labelPos === 'top' ? -(dynamicR + 7) : dynamicR + 13}

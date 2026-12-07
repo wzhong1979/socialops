@@ -65,6 +65,18 @@ export function ContentWorkflowSection() {
     if (preview && !dialog.current?.open) dialog.current?.showModal();
   }, [preview]);
 
+  useEffect(() => {
+    if (!preview) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && dialog.current?.open) {
+        e.preventDefault();
+        dialog.current.close();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [preview]);
+
   return (
     <section id="workflow" className="scroll-mt-16 border-b border-white/10 bg-[#0c0a14] py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -88,7 +100,7 @@ export function ContentWorkflowSection() {
           </div>
           <button type="button" aria-label={t('放大界面截图', 'Enlarge screenshot')} onClick={() => setPreview({kind:'image',file:step.image,title:step.alt[i]})}
             className="relative m-3 mt-0 cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-[#f4f7f6] lg:mt-3">
-            <img loading="lazy" src={media+step.image} alt={step.alt[i]} className={`aspect-video w-full object-contain ${step.image === 'publishing-detail.png' ? 'scale-[1.3]' : ''}`} />
+            <img key={step.image} loading="lazy" src={media+step.image} alt={step.alt[i]} className={`aspect-video w-full object-contain ${step.image === 'publishing-detail.png' ? 'scale-[1.3]' : ''}`} />
             <Expand className="absolute right-2 bottom-2 size-8 rounded-md bg-black/70 p-1.5 text-white" aria-hidden="true"/>
           </button>
         </div>
@@ -102,9 +114,9 @@ export function ContentWorkflowSection() {
         <div role="group" aria-label={t('作品分类','Filter examples')} className="my-5 flex flex-wrap justify-center gap-2">
           {filters.map(f => <button key={f.id} aria-pressed={filter===f.id} onClick={()=>setFilter(f.id)} type="button" className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${filter===f.id?'border-violet-400/60 bg-violet-400/15 text-white':'border-white/15 text-white/65 hover:text-white'}`}>{f.label[i]}</button>)}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        <div className="flex flex-wrap justify-center gap-3">
           {clips.filter(c=>filter==='all'||c.category===filter).map(c=>(
-            <button key={c.id} type="button" onClick={()=>setPreview({kind:'video',file:c.id+'.mp4',title:c.title[i]})} className="group overflow-hidden rounded-xl border border-white/10 bg-[#181420] text-left hover:border-violet-300/60">
+            <button key={c.id} type="button" onClick={()=>setPreview({kind:'video',file:c.id+'.mp4',title:c.title[i]})} className="group w-full overflow-hidden rounded-xl border border-white/10 bg-[#181420] text-left hover:border-violet-300/60 sm:w-[calc(50%-0.375rem)] md:w-[calc(33.333%-0.5rem)] xl:w-[calc(20%-0.6rem)]">
               <span className="relative block overflow-hidden"><img loading="lazy" src={media+c.id+'.jpg'} alt="" className="aspect-[4/3] w-full object-cover"/>
                 <Play aria-hidden="true" className="absolute right-3 bottom-3 size-9 rounded-full bg-black/75 fill-white p-2.5"/></span>
               <span className="block p-4"><strong className="block text-base">{c.title[i]}</strong><span className="mt-1 block text-sm leading-relaxed text-white/65">{c.detail[i]}</span></span>
@@ -112,10 +124,10 @@ export function ContentWorkflowSection() {
           ))}
         </div>
       </div>
-      <dialog ref={dialog} aria-labelledby="workflow-preview-title" onClose={()=>setPreview(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} className="fixed inset-0 m-auto w-fit max-w-[94vw] rounded-xl bg-[#17131e] text-white backdrop:bg-black/85">
+      <dialog ref={dialog} aria-labelledby="workflow-preview-title" onCancel={e=>{e.preventDefault();dialog.current?.close()}} onClose={()=>setPreview(null)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} className="fixed inset-0 m-auto w-fit max-w-[94vw] rounded-xl bg-[#17131e] text-white backdrop:bg-black/85">
         {preview && <div className="p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between gap-6"><h3 id="workflow-preview-title" className="text-base font-semibold">{preview.title}</h3><button type="button" autoFocus onClick={()=>dialog.current?.close()} aria-label={t('关闭','Close')} className="cursor-pointer rounded p-1 hover:bg-white/10"><X className="size-5"/></button></div>
-          {preview.kind==='video' ? <video key={preview.file} src={media+preview.file} controls playsInline autoPlay className="mx-auto max-h-[74dvh] max-w-full rounded bg-black" /> : <img src={media+preview.file} alt={preview.title} className="max-h-[78dvh] max-w-full rounded object-contain" />}
+          {preview.kind==='video' ? <video key={preview.file} src={media+preview.file} controls playsInline autoPlay className="mx-auto max-h-[74dvh] max-w-full rounded bg-black" /> : <img key={preview.file} src={media+preview.file} alt={preview.title} className="min-h-[240px] max-h-[78dvh] max-w-full rounded bg-white/5 object-contain" />}
         </div>}
       </dialog>
     </section>

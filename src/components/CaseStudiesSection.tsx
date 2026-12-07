@@ -1,5 +1,5 @@
 import { CONTACT_URL } from '../data/contact';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -984,6 +984,47 @@ const CASE_MEDIA_MAP: Record<string, CaseMediaConfig> = {
   },
 };
 
+const EN_METRIC_VALUE_MAP: Record<string, string> = {
+  '1,625万+': '16.25M+',
+  '580 条': '580 Videos',
+  '167 / 41 条': '167 / 41',
+  '33 台': '33 iPhones',
+  '556 条': '556 Posts',
+  '5,291 次': '5,291 Views',
+  '288 条': '288 Posts',
+  '2 条': '2 Queued',
+  '项目-账号-日期': 'Project-Acct-Date',
+  '178 条': '178 Posts',
+  '130 次': '130 Actions',
+  '1,357 项': '1,357 Tasks',
+  '263 条': '263 Clips',
+  '2 个（男/女医生）': '2 (M/F Doctors)',
+  '2 个（35+ / 45+）': '2 (35+ / 45+)',
+  '接近 0': 'Near $0',
+  '27 个 TikTok': '27 TikToks',
+  '562 粉': '562 Followers',
+  '276 次': '276 Actions',
+  '5 选 3': '5 → 3 Clips',
+  '6 个账号': '6 Accounts',
+  '15s / 45s 双制式': '15s / 45s Formats',
+  '36 个': '36 Accts',
+  '14 + 9 个': '14 + 9',
+  '8 + 5 个': '8 + 5',
+  '20 分钟 / 组': '20 min / grp',
+  '104 条': '104 Posts',
+  '45 个': '45 Accts',
+  '6 大海外平台': '6 Global Platforms',
+  '155 项': '155 Tasks',
+  '302 项': '302 Tasks',
+  '227 次': '227 Actions',
+  '10 个': '10 Accts',
+};
+
+function formatCaseValue(val: string, lang: 'zh' | 'en'): string {
+  if (lang === 'zh') return val;
+  return EN_METRIC_VALUE_MAP[val] ?? val;
+}
+
 export function CaseStudiesSection() {
   const { lang, t } = useLanguage();
 
@@ -994,6 +1035,15 @@ export function CaseStudiesSection() {
   const [activeId, setActiveId] = useState<string>(showcaseCases[0]?.id ?? 'alibaba-intl');
   const [activeShotId, setActiveShotId] = useState<string>('overview');
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxOpen]);
 
   const activeCase =
     showcaseCases.find((c) => c.id === activeId) ?? showcaseCases[0];
@@ -1067,7 +1117,7 @@ export function CaseStudiesSection() {
                         {lang === 'zh' ? itemMedia.navDescZh : itemMedia.navDescEn}
                       </span>
                       <span className="shrink-0 font-semibold text-emerald-400 tabular-nums">
-                        {item.primaryMetric}
+                        {formatCaseValue(item.primaryMetric, lang)}
                       </span>
                     </div>
                   </div>
@@ -1106,7 +1156,7 @@ export function CaseStudiesSection() {
               <div className="flex flex-wrap items-center gap-6 xl:shrink-0">
                 <div>
                   <div className="text-3xl font-bold tracking-tight text-emerald-400 tabular-nums sm:text-4xl">
-                    {activeCase.primaryMetric}
+                    {formatCaseValue(activeCase.primaryMetric, lang)}
                   </div>
                   <div className="mt-0.5 text-[11px] text-white/50">
                     {lang === 'zh' ? activeCase.primaryMetricLabel : media.metricLabelEn}
@@ -1187,6 +1237,7 @@ export function CaseStudiesSection() {
                 >
                   <div className="flex h-[260px] w-full items-center justify-center sm:h-[320px] lg:h-[360px]">
                     <img
+                      key={activeShot.src}
                       src={activeShot.src}
                       alt={lang === 'zh' ? activeShot.captionZh : activeShot.captionEn}
                       referrerPolicy="no-referrer"
@@ -1233,7 +1284,7 @@ export function CaseStudiesSection() {
                         {lang === 'zh' ? m.label : media.secLabelsEn[idx] ?? m.label}
                       </span>
                       <span className="shrink-0 font-semibold text-white tabular-nums">
-                        {m.value}
+                        {formatCaseValue(m.value, lang)}
                       </span>
                     </div>
                   ))}
@@ -1295,8 +1346,9 @@ export function CaseStudiesSection() {
               </button>
             </div>
 
-            <div className="mt-5 rounded-xl bg-[#f4f5f7] p-3 sm:p-4">
+            <div className="mt-5 flex min-h-[260px] items-center justify-center rounded-xl bg-[#f4f5f7] p-3 sm:min-h-[360px] sm:p-4">
               <img
+                key={activeShot.src}
                 src={activeShot.src}
                 alt={lang === 'zh' ? activeShot.captionZh : activeShot.captionEn}
                 referrerPolicy="no-referrer"

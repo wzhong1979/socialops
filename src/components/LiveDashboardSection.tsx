@@ -743,7 +743,7 @@ export function LiveDashboardSection() {
                           className="cursor-pointer rounded-xl border border-slate-200 bg-white p-3.5 text-left transition-colors hover:border-[#0F766E]/40"
                         >
                           <div className="text-xs font-bold text-emerald-700">
-                            {t('0 个账号异常需处理', '0 accounts needs attention')}
+                            {t('0 个账号异常需处理', '0 accounts need attention')}
                           </div>
                           <div className="mt-1 text-[11px] text-slate-500">
                             {t('核查历史风控与在线状态 →', 'Review recorded account status →')}
@@ -876,7 +876,7 @@ export function LiveDashboardSection() {
                                   className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 text-[11px]"
                                 >
                                   <div className="flex justify-between font-semibold text-[#23313B]">
-                                    <span className="truncate">{item.title}</span>
+                                    <span className="truncate">{lang === 'zh' ? item.title : (item.titleEn ?? item.title)}</span>
                                   </div>
                                   <div className="font-data mt-1 flex justify-between text-[10px] text-slate-500">
                                     <span>{item.platform} · {item.account}</span>

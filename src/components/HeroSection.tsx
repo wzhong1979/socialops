@@ -15,6 +15,8 @@ import { MatrixMotionDiagram } from './MatrixMotionDiagram';
 
 const FEATURED_LOGOS: {
   id: ClientLogoId;
+  labelZh?: string;
+  labelEn?: string;
   metricValueZh: string;
   metricValueEn: string;
   metricLabelZh: string;
@@ -30,8 +32,8 @@ const FEATURED_LOGOS: {
     metricValueEn: '16.25M+',
     metricLabelZh: '60天自然播放量',
     metricLabelEn: '60D Organic Views',
-    accountsValueZh: '200个号',
-    accountsValueEn: '200 Accts',
+    accountsValueZh: '23个号',
+    accountsValueEn: '23 Accts',
     accountsLabelZh: 'TikTok 矩阵',
     accountsLabelEn: 'TikTok Matrix',
   },
@@ -41,21 +43,21 @@ const FEATURED_LOGOS: {
     metricValueEn: '15K+',
     metricLabelZh: '冷启测试播放量',
     metricLabelEn: 'Warmup Views',
-    accountsValueZh: '50个号',
-    accountsValueEn: '50 Accts',
-    accountsLabelZh: '账号矩阵',
-    accountsLabelEn: 'Account Matrix',
+    accountsValueZh: '27个号',
+    accountsValueEn: '27 Accts',
+    accountsLabelZh: 'TikTok 矩阵',
+    accountsLabelEn: 'TikTok Matrix',
   },
   {
     id: 'decorlife',
     metricValueZh: '5.3%',
     metricValueEn: '5.3%',
     metricLabelZh: '平均互动率 · 288条',
-    metricLabelEn: 'Avg Engagement',
-    accountsValueZh: '20个号',
-    accountsValueEn: '20 Accts',
-    accountsLabelZh: '账号矩阵',
-    accountsLabelEn: 'Account Matrix',
+    metricLabelEn: 'Avg Engagement · 288 Posts',
+    accountsValueZh: '7个号',
+    accountsValueEn: '7 Accts',
+    accountsLabelZh: 'TikTok 矩阵',
+    accountsLabelEn: 'TikTok Matrix',
   },
   {
     id: 'lifefriend',
@@ -63,19 +65,21 @@ const FEATURED_LOGOS: {
     metricValueEn: '263 Clips',
     metricLabelZh: 'AI数字人成片',
     metricLabelEn: 'AI Avatar Videos',
-    accountsValueZh: '50个号',
-    accountsValueEn: '50 Accts',
+    accountsValueZh: '4个号',
+    accountsValueEn: '4 Accts',
     accountsLabelZh: '人设账号',
     accountsLabelEn: 'Persona Matrix',
   },
   {
     id: 'guyin',
+    labelZh: '谷音 Guyin',
+    labelEn: 'Guyin Hardware',
     metricValueZh: '556条',
     metricValueEn: '556 Posts',
     metricLabelZh: '跨平台分发作品',
     metricLabelEn: 'Cross-Platform Posts',
-    accountsValueZh: '500个号',
-    accountsValueEn: '500 Accts',
+    accountsValueZh: '33台真机',
+    accountsValueEn: '33 iPhones',
     accountsLabelZh: '实机矩阵',
     accountsLabelEn: 'Device Matrix',
   },
@@ -291,7 +295,14 @@ export function HeroSection() {
                 className="group flex flex-col justify-between px-5 py-4 transition-colors hover:bg-white/[0.03]"
               >
                 <div>
-                  <ClientLogoMark id={item.id} />
+                  <ClientLogoMark
+                    id={item.id}
+                    label={
+                      item.labelZh && item.labelEn
+                        ? t(item.labelZh, item.labelEn)
+                        : undefined
+                    }
+                  />
 
                   {/* Primary Metric Headline + Subtitle */}
                   <div className="mt-4">
