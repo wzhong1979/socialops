@@ -7,6 +7,7 @@ import { LiveDashboardSection } from './components/LiveDashboardSection';
 import { Navbar } from './components/Navbar';
 import { PlatformCardsSection } from './components/PlatformCardsSection';
 import { PricingSection } from './components/PricingSection';
+import { GrowthComparison } from './components/GrowthComparison';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 function AppContent() {
@@ -21,6 +22,7 @@ function AppContent() {
         <LiveDashboardSection />
         <CaseStudiesSection />
         <PricingSection />
+        <GrowthComparison />
         <FaqSection />
       </main>
 

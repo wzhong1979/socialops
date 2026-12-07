@@ -1,97 +1,122 @@
+import { useState } from 'react';
+import { Clapperboard, Layers, Minus, Plus } from 'lucide-react';
 import { CONTACT_URL } from '../data/contact';
-import { Clapperboard, Layers } from 'lucide-react';
 import { PRICING_PLANS } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
 
+const videoPackMinutes = 10;
+const videoPackCny = 40;
+
+function readQuantity(input: string, unitCost: number) {
+  const count = Number(input);
+  const valid = /^\d*$/.test(input) && Number.isSafeInteger(count * unitCost);
+  return { input, count, valid };
+}
+
+interface QuantityControlProps {
+  id: string;
+  label: string;
+  quantity: ReturnType<typeof readQuantity>;
+  unitCost: number;
+  onChange: (value: string) => void;
+}
+
+function QuantityControl({ id, label, quantity, unitCost, onChange }: QuantityControlProps) {
+  const { t } = useLanguage();
+  const { input, count, valid } = quantity;
+  return (
+    <div className="flex w-fit items-center overflow-hidden rounded-lg border border-white/15 bg-[#080710]">
+      <button type="button" aria-label={t('减少', 'Decrease') + ' ' + label} disabled={!valid || count === 0} onClick={() => onChange(String(count - 1))} className="grid size-10 place-items-center text-white/75 hover:bg-white/10 disabled:opacity-30"><Minus aria-hidden="true" className="size-4" /></button>
+      <input id={'qty-' + id} type="text" inputMode="numeric" aria-label={t('数量', 'Quantity') + ' · ' + label} aria-invalid={!valid}
+        className="w-12 border-x border-white/10 bg-transparent py-2 text-center text-sm font-semibold tabular-nums focus:outline-[#60A5FA]"
+        value={input} onFocus={e => e.target.select()} onChange={e => onChange(e.target.value)} onBlur={() => { if (valid) onChange(String(count)); }} />
+      <button type="button" aria-label={t('增加', 'Increase') + ' ' + label} disabled={!valid || !Number.isSafeInteger((count + 1) * unitCost)} onClick={() => onChange(String(count + 1))} className="grid size-10 place-items-center text-[#60A5FA] hover:bg-blue-400/10 disabled:opacity-30"><Plus aria-hidden="true" className="size-4" /></button>
+    </div>
+  );
+}
+
 export function PricingSection() {
   const { lang, t } = useLanguage();
-  const groups = [
-    {
-      title: t('Matrix 平台套餐', 'Matrix platform plans'),
-      description: t('管理社媒账号、调度 iPhone 任务并使用智能助手。', 'Account management, iPhone task scheduling, and agent access.'),
-      label: t('参考月费 · 人民币', 'Indicative monthly rates · CNY'),
-      icon: Layers,
-      rows: PRICING_PLANS.map(({ id, name, accounts, members, monthlyCny }) => {
-        const seats = members === null
-          ? t('成员不限', 'Unlimited members')
-          : t(`${members} 位成员`, `${members} ${members === 1 ? 'member' : 'members'}`);
-        return {
-          id,
-          name: name[lang],
-          detail: `${t(`${accounts} 个账号`, `${accounts} accounts`)} · ${seats}`,
-          value: t('¥', 'CN¥') + monthlyCny.toLocaleString('en-US'),
-        };
-      }),
-      monthly: true,
-    },
-    {
-      title: t('视频模型加购包', 'Video model packages'),
-      description: t('在 Matrix 中生成视频，费用取决于模型、视频时长和分辨率。', 'Generate videos in Matrix. Costs depend on the model, video length, and resolution.'),
-      label: t('按需加购 · 单独报价', 'Optional add-on · By quote'),
-      icon: Clapperboard,
-      rows: [
-        { id: 'starter', name: t('体验包', 'Starter pack'), detail: t('用少量视频测试风格和生成效果。', 'Test styles and results with a few clips.'), value: t('一次性', 'One-time') },
-        { id: 'monthly', name: t('月度包', 'Monthly pack'), detail: t('适合每月持续发布视频的团队。', 'For teams that publish consistently each month.'), value: t('按月', 'Monthly') },
-        { id: 'volume', name: t('批量包', 'Volume pack'), detail: t('适合为多个账号批量生成视频。', 'For batch generation across multiple accounts.'), value: t('定制报价', 'Custom quote') },
-      ],
-      monthly: false,
-    },
-  ];
+  const [quantities, setQuantities] = useState<Record<string, string>>({ personal: '1' });
+  const currency = (amount: number) => t('¥', 'CN¥') + amount.toLocaleString('en-US');
+  const setQuantity = (id: string, value: string) => {
+    setQuantities(previous => ({ ...previous, [id]: value }));
+  };
+  const lines = PRICING_PLANS.map(plan => {
+    const quantity = readQuantity(quantities[plan.id] ?? '0', plan.monthlyCny);
+    return { ...plan, ...quantity, subtotal: quantity.count * plan.monthlyCny };
+  });
+  const selected = lines.filter(line => line.valid && line.count > 0);
+  const monthlyTotal = selected.reduce((sum, line) => sum + line.subtotal, 0);
+  const video = readQuantity(quantities.video ?? '0', videoPackCny);
+  const videoFee = video.count * videoPackCny;
+  const total = monthlyTotal + videoFee;
+  const valid = video.valid && lines.every(line => line.valid) && Number.isSafeInteger(total);
+  const videoLabel = t('视频合成时长包', 'Video synthesis pack');
 
   return (
-    <section id="pricing" className="scroll-mt-16 border-b border-white/[0.08] bg-[#100e17] py-16 lg:py-20">
+    <section id="pricing" className="scroll-mt-16 border-b border-white/[0.08] bg-[#06030d] py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            {t('套餐与价格', 'Plans and pricing')}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-violet-100/75">
-            {t('按账号数量选择 Matrix 月度套餐，需要生成视频时可另购视频模型包。', 'Choose a monthly Matrix plan based on your account count. Add a video model package when you need to generate videos.')}
-          </p>
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t('套餐与价格', 'Plans and pricing')}</h2>
+          <p className="mt-3 text-base text-white/65">{t('按账号规模选择平台套餐，按所需分钟数加购视频合成时长。', 'Choose a platform plan by account capacity and add video synthesis minutes as needed.')}</p>
         </header>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          {groups.map(({ title, description, label, icon: Icon, rows, monthly }) => (
-            <article key={monthly ? 'platform' : 'video'} className={`flex min-w-0 flex-col rounded-2xl border p-5 sm:p-7 ${monthly ? 'border-[#353040] bg-[#181521]' : 'border-[#514160] bg-linear-to-b from-[#241b31] to-[#181521]'}`}>
-              <div className="flex flex-1 items-start gap-3">
-                <Icon aria-hidden="true" className="size-10 shrink-0 rounded-lg border border-violet-300/25 bg-violet-300/10 p-2 text-violet-300" />
-                <div>
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-violet-100/75">{description}</p>
-                </div>
-              </div>
-              <p className="mt-6 mb-3 w-fit rounded border border-violet-300/30 px-2.5 py-1 text-xs text-violet-100">{label}</p>
-              <dl>
-                {rows.map(({ id, name, detail, value }) => (
-                  <div key={id} className="flex min-h-20 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/10 py-3">
-                    <dt className="min-w-0 flex-1 basis-36">
-                      <span className="block font-semibold">{name}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-violet-100/75">{detail}</span>
-                    </dt>
-                    <dd className="whitespace-nowrap text-right">
-                      <span className={monthly ? 'text-2xl font-bold tracking-tight' : 'text-sm font-semibold text-violet-200'}>{value}</span>
-                      {monthly && <span className="ml-1 text-sm text-violet-100/70">{t('/月', '/mo')}</span>}
-                    </dd>
+        <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <div className="rounded-xl border border-white/10 bg-white/[0.025] p-5 sm:p-7">
+            <h3 className="flex items-center gap-3 text-xl font-semibold"><Layers aria-hidden="true" className="size-5 text-[#60A5FA]" />{t('Matrix 平台套餐', 'Matrix platform plans')}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/65">{t('每套包含账号管理、iPhone 任务调度和智能助手。', 'Each plan includes account management, iPhone task scheduling and agent access.')}</p>
+            <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
+              {lines.map(line => {
+                const { id, name, accounts, members, monthlyCny } = line;
+                const planName = name[lang];
+                const seats = members === null ? t('成员不限', 'Unlimited members')
+                  : t(`${members} 位成员`, `${members} ${members === 1 ? 'member' : 'members'}`);
+                return (
+                  <div key={id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+                    <div>
+                      <label htmlFor={'qty-' + id} className="font-semibold">{planName}</label>
+                      <p className="mt-1 text-sm text-white/60">{t(`${accounts} 个账号`, `${accounts} accounts`)} · {seats}</p>
+                    </div>
+                    <p className="text-right"><strong className="text-xl tracking-tight tabular-nums">{currency(monthlyCny)}</strong><span className="ml-1 text-sm text-white/60">{t('/月', '/mo')}</span></p>
+                    <div className="col-span-2 sm:col-span-1">
+                      <QuantityControl id={id} label={planName} quantity={line} unitCost={monthlyCny} onChange={value => setQuantity(id, value)} />
+                    </div>
                   </div>
-                ))}
-              </dl>
-            </article>
-          ))}
+                );
+              })}
+            </div>
+            <div className="border-t border-white/10 pt-5">
+              <label htmlFor="qty-video" className="flex items-center gap-2 font-semibold"><Clapperboard aria-hidden="true" className="size-5 text-[#5EEAD4]" />{videoLabel}</label>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-white/75">{t(`每份 ${videoPackMinutes} 分钟，${currency(videoPackCny)}，一次性加购。`, `Each pack adds ${videoPackMinutes} minutes for a one-time ${currency(videoPackCny)}.`)}</p>
+                <QuantityControl id="video" label={videoLabel} quantity={video} unitCost={videoPackCny} onChange={value => setQuantity('video', value)} />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex min-w-0 flex-col rounded-xl border border-blue-400/30 bg-linear-to-br from-[#101d34] via-[#0d1424] to-[#0b0a15] p-5 sm:p-7">
+            <h3 className="text-xl font-semibold">{t('费用估算', 'Estimated total')}</h3>
+            <div aria-live="polite" aria-atomic="true" className="mt-5 flex-1">
+              {valid ? <>
+                <p className="break-words text-4xl font-bold tracking-tight text-[#93C5FD] tabular-nums sm:text-5xl">{currency(total)}</p>
+                <p className="mt-2 text-sm text-white/65">{t(`首月合计 · 平台月费与一次性加购`, `First month · platform fees and one-time add-ons`)}</p>
+                <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+                  {selected.map(line => <div key={line.id} className="flex flex-wrap justify-between gap-2">
+                    <dt className="text-white/75">{line.name[lang]} · {currency(line.monthlyCny)} × {line.count.toLocaleString('en-US')}</dt>
+                    <dd className="tabular-nums">{currency(line.subtotal)}{t('/月','/mo')}</dd>
+                  </div>)}
+                  {selected.length === 0 && video.count === 0 && <div><dt className="text-white/65">{t('选择平台套餐或视频时长包即可查看明细。','Add a platform plan or video pack to see the breakdown.')}</dt><dd /></div>}
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/10 pt-3"><dt>{t('平台月费小计', 'Platform monthly subtotal')}</dt><dd>{currency(monthlyTotal)}</dd></div>
+                  <div className="flex flex-wrap justify-between gap-2"><dt>{t(`视频合成 · ${video.count} 份（${video.count * videoPackMinutes} 分钟）`, `Video synthesis · ${video.count} ${video.count === 1 ? 'pack' : 'packs'} (${video.count * videoPackMinutes} min)`)}</dt><dd>{currency(videoFee)}</dd></div>
+                </dl>
+              </> : <p className="text-amber-200">{t('请输入有效的非负整数数量以计算报价。','Enter a valid whole-number quantity of zero or more to calculate the estimate.')}</p>}
+            </div>
+            <a href={CONTACT_URL} className="mt-6 inline-flex w-fit rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3B82F6]">{t('支付', 'Pay')}</a>
+          </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-4 rounded-xl border border-violet-300/25 bg-[#231a30] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <div>
-            <h3 className="text-lg font-semibold">{t('获取团队报价', 'Get a quote for your team')}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-violet-100/75">
-              {t('提供账号数量和预计每月视频产量，了解适合团队的套餐费用与额度。', 'Share your account count and expected monthly video volume for plan pricing and allowances.')}
-            </p>
-          </div>
-          <a
-            href={CONTACT_URL}
-            className="shrink-0 cursor-pointer rounded-lg bg-violet-300 px-5 py-3 text-sm font-semibold text-violet-950 hover:bg-violet-200">
-            {t('咨询报价', 'Request pricing')}
-          </a>
-        </div>
+
       </div>
     </section>
   );

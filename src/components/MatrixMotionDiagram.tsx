@@ -509,11 +509,11 @@ export function MatrixMotionDiagram() {
   const leafNodes = ALL_NODES.filter((n) => !n.isHub);
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-white/[0.12] bg-[#0b0714] shadow-[0_24px_80px_rgba(0,0,0,0.72)]">
+    <div className="relative overflow-hidden border-y border-white/[0.12] bg-[#0b0714] shadow-[0_24px_80px_rgba(0,0,0,0.72)]">
       {/* Full-Bleed Canvas With Embedded Floating Controls */}
       <div className="relative bg-[radial-gradient(circle_at_52%_52%,rgba(16,185,129,0.12),transparent_58%),radial-gradient(circle_at_24%_60%,rgba(129,140,248,0.10),transparent_50%),radial-gradient(circle_at_76%_24%,rgba(249,115,22,0.10),transparent_48%)]">
         {/* Top Floating Controls Overlay */}
-        <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap items-center justify-between gap-2">
+        <div className="pointer-events-none relative z-10 flex flex-wrap items-center justify-between gap-2 p-3 lg:absolute lg:inset-x-0 lg:top-0">
           {/* Cluster Filter Bar */}
           <div className="pointer-events-auto inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#0b0714]/82 p-1 backdrop-blur-md">
             {[
@@ -882,7 +882,7 @@ export function MatrixMotionDiagram() {
         </svg>
 
         {/* Bottom Floating Telemetry + Live Global Media Influence Growth Bar */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-center justify-between gap-2">
+        <div className="pointer-events-none relative z-10 flex flex-wrap items-center justify-between gap-2 p-3 lg:absolute lg:inset-x-0 lg:bottom-0">
           {/* Left Caption */}
           <div className="inline-flex max-w-full items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0b0714]/84 px-3 py-1.5 text-[11px] text-white/80 backdrop-blur-md sm:max-w-[58%]">
             <span

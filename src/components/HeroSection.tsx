@@ -127,7 +127,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -top-36 left-1/2 h-[460px] w-[860px] -translate-x-1/2 rounded-full bg-[#2563EB]/[0.16] blur-[130px]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-18 lg:pt-20">
+      <div className="relative mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
         {/* Top Centered Main Title + Multi-Color Typography (Inspired by SocialGrowthEngine) */}
         <div className="mx-auto max-w-4xl text-center">
           {/* Unboxed Multi-Color Kicker */}
@@ -226,12 +226,10 @@ export function HeroSection() {
             </a>
           </div>
         </div>
+      </div>
 
-        {/* Centerpiece Existing Interactive Display: Animated Cross-Platform Signal Mesh */}
-        <div className="mx-auto mt-10 max-w-5xl">
-          <MatrixMotionDiagram />
-        </div>
-
+      <div className="relative mx-auto mt-10 max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-18">
+        <MatrixMotionDiagram />
         {/* Authoritative Proof Strip — Unified 3-Tier Typographic Rhythm */}
         <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-white/[0.12] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-[1.6fr_0.75fr_0.75fr_1.1fr]">
           {/* Highlighted First Cell: Large Live Platform-Wide Views (~150亿+ / 15B+) */}
