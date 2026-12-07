@@ -21,8 +21,8 @@ function AppContent() {
         <ContentWorkflowSection />
         <LiveDashboardSection />
         <CaseStudiesSection />
-        <PricingSection />
         <GrowthComparison />
+        <PricingSection />
         <FaqSection />
       </main>
 

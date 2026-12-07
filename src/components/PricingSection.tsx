@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Clapperboard, Layers, Minus, Plus } from 'lucide-react';
+import { cnyPerUsd, formatUsd, toUsdCents } from '../data/usdPricing';
 import { CONTACT_URL } from '../data/contact';
 import { PRICING_PLANS } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const videoPackMinutes = 10;
-const videoPackCny = 40;
+const videoPackCents = toUsdCents(40);
 
 function readQuantity(input: string, unitCost: number) {
   const count = Number(input);
@@ -38,18 +39,18 @@ function QuantityControl({ id, label, quantity, unitCost, onChange }: QuantityCo
 export function PricingSection() {
   const { lang, t } = useLanguage();
   const [quantities, setQuantities] = useState<Record<string, string>>({ personal: '1' });
-  const currency = (amount: number) => t('¥', 'CN¥') + amount.toLocaleString('en-US');
   const setQuantity = (id: string, value: string) => {
     setQuantities(previous => ({ ...previous, [id]: value }));
   };
   const lines = PRICING_PLANS.map(plan => {
-    const quantity = readQuantity(quantities[plan.id] ?? '0', plan.monthlyCny);
-    return { ...plan, ...quantity, subtotal: quantity.count * plan.monthlyCny };
+    const monthlyCents = toUsdCents(plan.monthlyCny);
+    const quantity = readQuantity(quantities[plan.id] ?? '0', monthlyCents);
+    return { ...plan, ...quantity, monthlyCents, subtotal: quantity.count * monthlyCents };
   });
   const selected = lines.filter(line => line.valid && line.count > 0);
   const monthlyTotal = selected.reduce((sum, line) => sum + line.subtotal, 0);
-  const video = readQuantity(quantities.video ?? '0', videoPackCny);
-  const videoFee = video.count * videoPackCny;
+  const video = readQuantity(quantities.video ?? '0', videoPackCents);
+  const videoFee = video.count * videoPackCents;
   const total = monthlyTotal + videoFee;
   const valid = video.valid && lines.every(line => line.valid) && Number.isSafeInteger(total);
   const videoLabel = t('视频合成时长包', 'Video synthesis pack');
@@ -60,6 +61,11 @@ export function PricingSection() {
         <header className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t('套餐与价格', 'Plans and pricing')}</h2>
           <p className="mt-3 text-base text-white/65">{t('按账号规模选择平台套餐，按所需分钟数加购视频合成时长。', 'Choose a platform plan by account capacity and add video synthesis minutes as needed.')}</p>
+          <p className="mt-2 text-sm text-white/55">
+            {t('价格以美元显示，按', 'Prices in USD, converted at the ')}
+            <a className="underline underline-offset-2 hover:text-white" href="https://fred.stlouisfed.org/series/EXCHUS">{t('美联储 2026 年 11 月平均汇率', 'November 2026 Federal Reserve average')}</a>
+            {t('折算。', '. ')}1 USD = {cnyPerUsd} CNY
+          </p>
         </header>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -68,7 +74,7 @@ export function PricingSection() {
             <p className="mt-2 text-sm leading-relaxed text-white/65">{t('每套包含账号管理、iPhone 任务调度和智能助手。', 'Each plan includes account management, iPhone task scheduling and agent access.')}</p>
             <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
               {lines.map(line => {
-                const { id, name, accounts, members, monthlyCny } = line;
+                const { id, name, accounts, members, monthlyCents } = line;
                 const planName = name[lang];
                 const seats = members === null ? t('成员不限', 'Unlimited members')
                   : t(`${members} 位成员`, `${members} ${members === 1 ? 'member' : 'members'}`);
@@ -78,9 +84,9 @@ export function PricingSection() {
                       <label htmlFor={'qty-' + id} className="font-semibold">{planName}</label>
                       <p className="mt-1 text-sm text-white/60">{t(`${accounts} 个账号`, `${accounts} accounts`)} · {seats}</p>
                     </div>
-                    <p className="text-right"><strong className="text-xl tracking-tight tabular-nums">{currency(monthlyCny)}</strong><span className="ml-1 text-sm text-white/60">{t('/月', '/mo')}</span></p>
+                    <p className="text-right"><strong className="text-xl tracking-tight tabular-nums">{formatUsd(monthlyCents)}</strong><span className="ml-1 text-sm text-white/60">{t('/月', '/mo')}</span></p>
                     <div className="col-span-2 sm:col-span-1">
-                      <QuantityControl id={id} label={planName} quantity={line} unitCost={monthlyCny} onChange={value => setQuantity(id, value)} />
+                      <QuantityControl id={id} label={planName} quantity={line} unitCost={monthlyCents} onChange={value => setQuantity(id, value)} />
                     </div>
                   </div>
                 );
@@ -89,8 +95,8 @@ export function PricingSection() {
             <div className="border-t border-white/10 pt-5">
               <label htmlFor="qty-video" className="flex items-center gap-2 font-semibold"><Clapperboard aria-hidden="true" className="size-5 text-[#5EEAD4]" />{videoLabel}</label>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-white/75">{t(`每份 ${videoPackMinutes} 分钟，${currency(videoPackCny)}，一次性加购。`, `Each pack adds ${videoPackMinutes} minutes for a one-time ${currency(videoPackCny)}.`)}</p>
-                <QuantityControl id="video" label={videoLabel} quantity={video} unitCost={videoPackCny} onChange={value => setQuantity('video', value)} />
+                <p className="text-sm text-white/75">{t(`每份 ${videoPackMinutes} 分钟，${formatUsd(videoPackCents)}，一次性加购。`, `Each pack adds ${videoPackMinutes} minutes for a one-time ${formatUsd(videoPackCents)}.`)}</p>
+                <QuantityControl id="video" label={videoLabel} quantity={video} unitCost={videoPackCents} onChange={value => setQuantity('video', value)} />
               </div>
             </div>
           </div>
@@ -99,16 +105,16 @@ export function PricingSection() {
             <h3 className="text-xl font-semibold">{t('费用估算', 'Estimated total')}</h3>
             <div aria-live="polite" aria-atomic="true" className="mt-5 flex-1">
               {valid ? <>
-                <p className="break-words text-4xl font-bold tracking-tight text-[#93C5FD] tabular-nums sm:text-5xl">{currency(total)}</p>
+                <p className="break-words text-4xl font-bold tracking-tight text-[#93C5FD] tabular-nums sm:text-5xl">{formatUsd(total)}</p>
                 <p className="mt-2 text-sm text-white/65">{t(`首月合计 · 平台月费与一次性加购`, `First month · platform fees and one-time add-ons`)}</p>
                 <dl className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
                   {selected.map(line => <div key={line.id} className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-white/75">{line.name[lang]} · {currency(line.monthlyCny)} × {line.count.toLocaleString('en-US')}</dt>
-                    <dd className="tabular-nums">{currency(line.subtotal)}{t('/月','/mo')}</dd>
+                    <dt className="text-white/75">{line.name[lang]} · {formatUsd(line.monthlyCents)} × {line.count.toLocaleString('en-US')}</dt>
+                    <dd className="tabular-nums">{formatUsd(line.subtotal)}{t('/月','/mo')}</dd>
                   </div>)}
                   {selected.length === 0 && video.count === 0 && <div><dt className="text-white/65">{t('选择平台套餐或视频时长包即可查看明细。','Add a platform plan or video pack to see the breakdown.')}</dt><dd /></div>}
-                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/10 pt-3"><dt>{t('平台月费小计', 'Platform monthly subtotal')}</dt><dd>{currency(monthlyTotal)}</dd></div>
-                  <div className="flex flex-wrap justify-between gap-2"><dt>{t(`视频合成 · ${video.count} 份（${video.count * videoPackMinutes} 分钟）`, `Video synthesis · ${video.count} ${video.count === 1 ? 'pack' : 'packs'} (${video.count * videoPackMinutes} min)`)}</dt><dd>{currency(videoFee)}</dd></div>
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-white/10 pt-3"><dt>{t('平台月费小计', 'Platform monthly subtotal')}</dt><dd>{formatUsd(monthlyTotal)}</dd></div>
+                  <div className="flex flex-wrap justify-between gap-2"><dt>{t(`视频合成 · ${video.count} 份（${video.count * videoPackMinutes} 分钟）`, `Video synthesis · ${video.count} ${video.count === 1 ? 'pack' : 'packs'} (${video.count * videoPackMinutes} min)`)}</dt><dd>{formatUsd(videoFee)}</dd></div>
                 </dl>
               </> : <p className="text-amber-200">{t('请输入有效的非负整数数量以计算报价。','Enter a valid whole-number quantity of zero or more to calculate the estimate.')}</p>}
             </div>
