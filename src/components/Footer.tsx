@@ -31,6 +31,9 @@ export function Footer() {
           <a href="#dashboard" className="hover:text-white">
             {t('系统界面', 'Console')}
           </a>
+          <a href="#mcp" className="hover:text-white">
+            MCP
+          </a>
           <a href="#cases" className="hover:text-white">
             {t('客户案例', 'Cases')}
           </a>

@@ -11,6 +11,7 @@ export function Navbar() {
     { href: '#platforms', label: t('平台覆盖', 'Platforms') },
     { href: '#workflow', label: t('内容工作流', 'Workflow') },
     { href: '#dashboard', label: t('系统界面', 'Console') },
+    { href: '#mcp', label: 'MCP' },
     { href: '#cases', label: t('客户案例', 'Cases') },
     { href: '#pricing', label: t('套餐方案', 'Pricing') },
     { href: '#faq', label: t('常见问题', 'FAQ') },

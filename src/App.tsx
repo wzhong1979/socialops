@@ -4,6 +4,7 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { LiveDashboardSection } from './components/LiveDashboardSection';
+import { McpIntegrationSection } from './components/McpIntegrationSection';
 import { Navbar } from './components/Navbar';
 import { PlatformCardsSection } from './components/PlatformCardsSection';
 import { PricingSection } from './components/PricingSection';
@@ -20,6 +21,7 @@ function AppContent() {
         <PlatformCardsSection />
         <ContentWorkflowSection />
         <LiveDashboardSection />
+        <McpIntegrationSection />
         <CaseStudiesSection />
         <GrowthComparison />
         <PricingSection />
