@@ -1,0 +1,6 @@
+{
+  "name": "Matrix Social Studio",
+  "description": "Matrix 多平台社媒矩阵运营平台：把 TikTok、Instagram、X、YouTube、Facebook、Reddit 与 Threads 账号放进同一个后台，实现内容结构生成、日历排期发布、日常暖号互动与分账号数据复盘。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
