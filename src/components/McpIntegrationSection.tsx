@@ -84,9 +84,7 @@ export function McpIntegrationSection() {
             </ul>
 
             <a
-              href={WORKSPACE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`${WORKSPACE_URL}#overview`}
               className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c4b5fd] transition-colors hover:text-white"
             >
               <span>{t('打开 Matrix SaaS', 'Open Matrix SaaS')}</span>

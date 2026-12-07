@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChartNoAxesCombined, Clapperboard, Expand, MessagesSquare, Play, X } from 'lucide-react';
+import { WORKSPACE_URL } from '../data/contact';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const media = '/assets/workflow/';
-const workspace = 'https://growinplay.xyz/saas/';
+const workspace = WORKSPACE_URL;
 const steps = [
   {
     icon: Clapperboard, label: ['选模板', 'Choose a template'],
@@ -96,7 +97,7 @@ export function ContentWorkflowSection() {
           <div className="flex flex-col items-start justify-center p-6 sm:p-9">
             <h3 className="text-2xl font-semibold tracking-tight">{step.title[i]}</h3>
             <p className="mt-4 text-base leading-relaxed text-violet-100/75">{step.body[i]}</p>
-            <a className="mt-6 rounded-lg bg-violet-300 px-4 py-2.5 text-sm font-semibold text-violet-950 hover:bg-violet-200" href={workspace + step.link} target="_blank" rel="noopener noreferrer">{step.action[i]}</a>
+            <a className="mt-6 rounded-lg bg-violet-300 px-4 py-2.5 text-sm font-semibold text-violet-950 hover:bg-violet-200" href={workspace + step.link}>{step.action[i]}</a>
           </div>
           <button type="button" aria-label={t('放大界面截图', 'Enlarge screenshot')} onClick={() => setPreview({kind:'image',file:step.image,title:step.alt[i]})}
             className="relative m-3 mt-0 cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-[#f4f7f6] lg:mt-3">

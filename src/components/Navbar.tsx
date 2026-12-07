@@ -1,4 +1,4 @@
-import { CONTACT_URL, WORKSPACE_URL } from '../data/contact';
+import { CONTACT_URL, LOGIN_URL } from '../data/contact';
 import { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -80,9 +80,7 @@ export function Navbar() {
           </div>
 
           <a
-            href={WORKSPACE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={LOGIN_URL}
             className="hidden cursor-pointer rounded-md border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-white/85 whitespace-nowrap transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-white md:inline-flex"
           >
             {t('登录工作台', 'Log in')}
@@ -120,9 +118,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href={WORKSPACE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={LOGIN_URL}
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white/90"
             >

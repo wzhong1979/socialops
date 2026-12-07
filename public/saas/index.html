@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c2b"><meta name="description" content="Matrix — a simpler workspace for managing social accounts, content, and publishing.">
+  <title>Matrix — Social workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23172c2b'/%3E%3Cpath d='M10 28V12l10 9 10-9v16' fill='none' stroke='%239fe4cd' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css?v=20261028-planning-progress"><link rel="stylesheet" href="saas.css?v=20261028-campaign-delete">
+  <link rel="stylesheet" href="assets/react/main.css?v=__MATRIX_REACT_REVISION__">
+  <script>
+  // Sub-path deployments (e.g. /saas/) root every same-origin URL at the entry
+  // document directory; legacy scripts build URLs through window.mBase().
+  window.matrixBase=(function(){var p=location.pathname;return p.endsWith('/')?p:p.slice(0,p.lastIndexOf('/')+1)})();
+  window.mBase=function(u){return typeof u==='string'&&u.charAt(0)==='/'?window.matrixBase+u.slice(1):u};
+  </script>
+<link rel="stylesheet" href="theme/matrix.css?v=4">
+</head>
+<body data-default-view="chat">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-shell"><header class="topbar" id="topbar"></header><main id="main" tabindex="-1"></main></div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="api/preview.js"></script><script src="api/bootstrap.js"></script><script>if(!window.__MATRIX_SAAS__){location.replace(window.matrixBase+'login.html');}</script><script src="app.js?v=20261109-plan-optimizer"></script><script src="saas.js?v=__MATRIX_REACT_REVISION__"></script><script src="matrix-ui.js?v=__MATRIX_REACT_REVISION__"></script><script src="studio-ui.js?v=20261028-engage-tasks"></script><script src="overview-ui.js"></script><script src="automations-ui.js"></script><script src="analytics-ui.js?v=__MATRIX_REACT_REVISION__"></script><script src="publishing-ui.js"></script><script src="campaign-ui.js?v=20261028-plan-only"></script>
+<script src="media-ui.js?v=20261028-engage-tasks"></script>
+<script src="campaign-work.js?v=20261028-plan-only"></script>
+  <script src="assets/react/legacy-bridge.js?v=__MATRIX_REACT_REVISION__"></script>
+  <script type="module" src="assets/react/main.matrix-v2.js?v=3"></script>
+</body>
+</html>
