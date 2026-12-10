@@ -9,8 +9,26 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      {
+        name: 'saas-directory-entry',
+        configureServer(server) {
+          server.middlewares.use((request, response, next) => {
+            const url = new URL(request.url || '/', 'http://localhost');
+            if (url.pathname === '/saas') {
+              response.writeHead(302, {Location: '/saas/' + url.search});
+              response.end();
+              return;
+            }
+            if (url.pathname === '/saas/') {
+              // Vite's SPA fallback otherwise serves the homepage here.
+              request.url = '/saas/index.html' + url.search;
+            }
+            next();
+          });
+        },
+      },
+      // Copies the v1 source assets so root-relative URLs like
+      // "/src/homepages/v1/assets/images/..." still resolve
       // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
@@ -20,8 +38,8 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const srcAssets = path.resolve(__dirname, 'src/homepages/v1/assets');
+          const distAssets = path.resolve(distDir, 'src/homepages/v1/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }

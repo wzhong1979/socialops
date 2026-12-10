@@ -1,0 +1,50 @@
+@layer base {
+  .so-homepage-panel[data-home-version="v1"] {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .so-homepage-panel[data-home-version="v1"] {
+    font-family: var(--font-sans);
+    color: #ffffff;
+    background-color: #06030d;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .so-homepage-panel[data-home-version="v1"] *,
+    .so-homepage-panel[data-home-version="v1"] *::before,
+    .so-homepage-panel[data-home-version="v1"] *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .so-homepage-panel[data-home-version="v1"] :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  .so-homepage-panel[data-home-version="v1"] :focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+  }
+}
+
+.so-homepage-panel[data-home-version="v1"] .font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.so-homepage-panel[data-home-version="v1"] ::selection {
+  color: #fff;
+  background: rgb(59 130 246 / 30%);
+}
+
+.so-homepage-panel[data-home-version="v1"] .v1-navbar {
+  top: var(--so-switcher-h, 0px);
+}
+
+.so-homepage-panel[data-home-version="v1"] [id] {
+  scroll-margin-top: calc(var(--so-switcher-h, 0px) + 64px);
+}

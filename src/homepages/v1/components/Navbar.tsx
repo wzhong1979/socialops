@@ -1,4 +1,4 @@
-import { CONTACT_URL, LOGIN_URL } from '../data/contact';
+import { CONTACT_URL, LOGIN_URL } from '../../../shared/links';
 import { useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -18,7 +18,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-white/[0.08] bg-[#06030d]/85 backdrop-blur-xl">
+    <header className="v1-navbar sticky z-50 h-16 border-b border-white/[0.08] bg-[#06030d]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"

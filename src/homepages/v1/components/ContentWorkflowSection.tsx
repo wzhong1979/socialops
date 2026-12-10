@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChartNoAxesCombined, Clapperboard, Expand, MessagesSquare, Play, X } from 'lucide-react';
-import { WORKSPACE_URL } from '../data/contact';
+import { WORKSPACE_URL } from '../../../shared/links';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const media = '/assets/workflow/';

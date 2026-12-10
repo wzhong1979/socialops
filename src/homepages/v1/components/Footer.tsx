@@ -1,4 +1,4 @@
-import { CONTACT_URL } from '../data/contact';
+import { CONTACT_URL } from '../../../shared/links';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function Footer() {

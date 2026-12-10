@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Clapperboard, Layers, Minus, Plus } from 'lucide-react';
 import { cnyPerUsd, formatUsd, toUsdCents } from '../data/usdPricing';
-import { CONTACT_URL } from '../data/contact';
+import { CONTACT_URL } from '../../../shared/links';
 import { PRICING_PLANS } from '../data/studioData';
 import { useLanguage } from '../i18n/LanguageContext';
 

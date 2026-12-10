@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Code2, Copy } from 'lucide-react';
-import { WORKSPACE_URL } from '../data/contact';
+import { WORKSPACE_URL } from '../../../shared/links';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const MCP_SNIPPET = `POST /mcp
