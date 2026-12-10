@@ -1,0 +1,42 @@
+SocialOps 本地与 Codespaces 启动
+
+本分支保留 v1 首页和独立演示工作台；v2/v3 目前只有“尚未接入”插槽，不能作为真实三版验收完成。
+本地：Node 22.12+（已用 22.24.0 验证）或受 Vite 支持的更新版本；package-lock.json 固定安装依赖。
+devcontainer 按定稿使用 mcr.microsoft.com/devcontainers/javascript-node:22；创建后执行 npm ci。
+
+开发：
+  npm ci
+  npm run dev
+生产演示：
+  npm run lint
+  npm run build
+  npm run preview -- --host 0.0.0.0 --port 3000 --strictPort
+
+打开 / 或 /?home=v1；v2/v3 插槽为 /?home=v2 和 /?home=v3。
+工作台 /saas/（开发服务器也支持目录入口），演示登录页 /saas/login.html。
+工作台用固定演示用户和样本数据，打开不需要 GEMINI_API_KEY 或其他秘密；真实 AI、社媒发布和持久化未接入。
+
+Vite server 和 preview 均默认监听 0.0.0.0:3000，strictPort 避免静默换端口。
+在 Codespaces 中，只有同时具备 CODESPACE_NAME 和 GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN 时才增加一个精确 allowedHosts：
+  <CODESPACE_NAME>-3000.<GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN>
+本地的 localhost、*.localhost、IP 继续按 Vite 默认策略授权，没有 allowedHosts:true 或宽泛通配域名。
+修改相关环境变量后需要重启 Vite。实际 Codespaces 代理、HMR 和匿名访问仍需在云端验收。
+
+devcontainer 的 forwardPorts:[3000] 和 portsAttributes 仅声明端口、标签、通知和 HTTP 协议。
+官方通用 portsAttributes schema 不支持 visibility；本分支不声明伪造的 visibility 属性。
+最终 Public 端口目标留给授权的发布阶段，届时由发布负责人显式执行：
+  gh codespace ports visibility 3000:public --codespace <name>
+然后用未登录浏览器独立验收首页、工作台、资源及所有真实版本。
+本次只准备配置和本机验证，未创建 Codespace、调用上述命令或开放公网端口。
+
+本轮只读预检已有结果（按协调方要求未重复查询）：
+- gh api repos/wzhong1979/socialops/codespaces/machines：成功，返回 2核8GB/4核16GB 机器类别。
+- gh api repos/wzhong1979/socialops/codespaces/devcontainers：成功，配置列表为空（当时尚未提交本配置）。
+- gh api user/codespaces：403，缺 codespace scope。
+- gh api repos/wzhong1979/socialops/codespaces/permissions_check：404，并提示缺 codespace scope。
+机器与配置元数据可读不等于创建权限、可用额度或匿名访问已验证；凭据授权由协调方处理。
+
+配置依据：
+https://vite.dev/config/server-options.html#server-allowedhosts
+https://vite.dev/config/preview-options.html#preview-allowedhosts
+https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.base.schema.json

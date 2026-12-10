@@ -2,9 +2,20 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 
+const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+
 export default defineConfig(() => {
+  const {CODESPACE_NAME, GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN} = process.env;
+  // Allow only this instance's port 3000 forwarding host, never all *.app hosts.
+  // Localhost names and IP addresses remain allowed by Vite's default policy.
+  const allowedHosts = CODESPACE_NAME && GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+    ? [`${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`]
+    : [];
+  const network = {host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts};
+
   return {
     plugins: [
       react(),
@@ -37,8 +48,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/homepages/v1/assets');
+          const distDir = path.resolve(projectRoot, 'dist');
+          const srcAssets = path.resolve(projectRoot, 'src/homepages/v1/assets');
           const distAssets = path.resolve(distDir, 'src/homepages/v1/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -48,15 +59,17 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': projectRoot,
       },
     },
     server: {
+      ...network,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
+    preview: {...network},
   };
 });

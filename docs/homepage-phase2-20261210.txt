@@ -1,0 +1,77 @@
+SocialOps Phase 2 本地实现与验证
+2026-12-10；本机 Windows；本报告替代准备快照中的候选架构和待授权状态。
+
+分支与提交
+- 基准 origin/codex/backup-homepage-20261207 = d8795127e8efc30f309342bcf57e66718a11b1fe，准备阶段核对没有更新。
+- 正式本地分支 feat/multi-homepage-unified；建立前确认本地和远端没有同名分支。
+- 提交一 d177de1a781e1ee747fa66c818c3e739b153ead3：refactor: move v1 homepage into src/homepages/v1 and add switcher shell。
+- 提交二为本报告所属 Codespaces 配置提交，标题 chore: configure Codespaces startup and exact Vite allowed hosts；最终 SHA 随 worker_done 报告。
+- 没有推送、PR、合并、Codespace 创建或端口公开；main、备份分支、原工作区分支及其他 worktree 不变。
+- 本机未配置 Git 作者，本次两次提交用单次命令参数标注 Codex <codex@openai.com>，不修改共享或全局 Git 配置。
+
+已实现的定稿
+- v1 App/components/data/i18n/assets/v1.css 迁至 src/homepages/v1。
+- src/shared/links.ts 统一原 CONTACT_URL、WORKSPACE_URL=/saas/ 和 LOGIN_URL=/saas/login.html。
+- main 挂载 HomepageShell；React.lazy + Suspense 按版本加载；切版卸载上一版组件和内容 DOM，组件已有 effect 清理继续执行，仅保留三个 ARIA panel 空插槽。
+- root 的 data-home-version 与 document.documentElement.dataset.homeVersion 同步；html.dark 仅在 v1 开启。
+- index.html 去固定 dark/body 颜色；index.css 仅 Tailwind 和基础盒模型；v1 字体、颜色、焦点、标题、减少动画样式限定在 .so-homepage-panel[data-home-version="v1"]。
+- 沿用现有 v1 LanguageProvider，由 shell 统一使用；语言切换即时更新切换条、占位文案和 document.lang/title。初始语言仍按原版为中文。
+- 顶部切换条 sticky/top0/z9999，背景 rgba(15,17,23,.94)、blur10；桌面40px、<768px移动44px；--so-switcher-h 控制高度。
+- 桌面/移动与中英标签按定稿；选中白底深色加粗；tablist/tab/tabpanel、aria-selected/controls/labelledby 及 roving tabindex 配对。
+- 方向键循环切版并移动焦点，Home/End 跳首尾；焦点 2px solid #38bdf8；Tab 离开 tablist 后到工作台链接。
+- v1 导航 top:var(--so-switcher-h)，页内锚点 scroll-margin-top:calc(var(--so-switcher-h) + 64px)。
+- 状态优先级 URL home > localStorage socialops_home_version > v1；非法显式 URL 值回退 v1；浏览器禁用 storage 时继续使用 URL。
+- 切版 replaceState(null,'','/?home='+version)，只留 home 参数、清旧 hash、写入 localStorage 并立即滚顶；popstate 和 pageshow 同步恢复。
+- 工作台保持独立文档，不加载首页壳、切换条或壳 CSS；其 --so-switcher-h 未定义（有效占位0px），而非修改工作台原文件硬写变量。浏览器后退恢复之前首页版本。
+- Vite dev 对 /saas 做保留查询的目录重定向，对 /saas/ 映射到 /saas/index.html，修复此前回退首页问题；静态工作台文件完全不改。
+- copy-unbundled-src-assets 改为从平移后的 src/homepages/v1/assets 复制到 dist/src/homepages/v1/assets；五张图实测 HTTP200、image MIME。
+
+Codespaces 启动准备
+- .devcontainer/devcontainer.json：mcr.microsoft.com/devcontainers/javascript-node:22、forwardPorts:[3000]、postCreateCommand:npm ci、端口标签/通知/http。
+- Vite server 和 preview 共用 0.0.0.0、3000、strictPort:true 及精确 allowedHosts。
+- 同时存在 CODESPACE_NAME 与 GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN 时才组合当前实例的 3000 域名，不使用 true 或泛域名；保留 Vite 本地默认授权。
+- 路径改用 import.meta.url 求 projectRoot，消除原 __dirname 的 native loader 兼容警告；HMR/文件监听原逻辑不改。
+- 通用 portsAttributes schema 不支持 visibility，本配置未写该字段；授权发布阶段需 gh codespace ports visibility 3000:public --codespace <name>。
+- 详细启动命令和官方配置依据见 codespaces-startup.txt。
+
+实测证据
+- Node 24.22.1/npm12：此前 npm ci、tsc 和构建通过。
+- 本轮另下载官方 Node 22.24.0 Windows 便携包并按官方 SHASUMS256 核对，未装全局软件；npm10.9.9 ci 安装180包，tsc 和构建全部通过。
+- 最终构建1686 modules；首屏壳224.97kB（gzip70.93kB），v1 lazy chunk241.77kB（gzip75.15kB），总样式约87kB；没有新构建警告。
+- Chrome/Playwright 切换壳8项全部通过，含桌面/移动标签、40/44高度、104/108锚点偏移、切版/主题/旧DOM卸载、URL清理、刷新、历史前进后退、storage失败、键盘/焦点、工作台往返和迁移图片。
+- 宽度360/390/767/768/1440验证切换条；另检查 v1 在360/390/767/768/1024/1280/1440均无文档横向溢出。
+- 在 Node22、3000生产预览上重复切换壳8项，全部通过，无 pageerror。
+- 原首页/工作台7项回归全部通过：双语/FAQ/七锚点、七张首页 img、390px菜单、工作台免登录/8个唯一哈希路由、样本API读取一致与写入403、演示登录提交，以及dev首页/目录工作台/显式HTML工作台。
+- public/saas 和 public/assets 相对基准 git diff 为空；package.json 与 package-lock.json 没有改动；另外对35个文件逐一 SHA256 对照 public/saas 与 dist/saas，生产工作台静态输出没有被转换。
+- 模拟实例 socialops-preflight-3000.app.github.dev：dev/preview 均HTTP200；localhost和127.0.0.1也200；错误实例、错误端口、后缀伪装和陌生域名均403。
+- 两种服务上的模拟Host访问 /saas/、/saas/login.html均200且内容正确；共18次 HTTP Host/入口断言通过。
+- 配置解析验证默认0.0.0.0:3000、精确域名以及不完整环境变量不添加域名；Vite内部会把监听IP追加到最终allowedHosts，此为本地IP授权，未额外放宽域名。
+- devcontainer portsAttributes 的实际字段与官方下载schema核对通过，visibility字段确实不在规范中。
+- 本机服务器验证时显式绑定127.0.0.1，配置默认监听值另通过Vite解析检查；没有公开端口。交付前关闭两个测试服务器。
+
+本机测试产物
+目录 C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210
+- browser-check/check.cjs、browser-results.json：原首页/工作台7项回归。
+- browser-check/shell-check.cjs、shell-results.json、shell-results-3000.json：切换壳8项。
+- browser-check/config-check.mjs、config-results.json：配置/schema和18次Host/入口HTTP断言。
+- browser-check/layout-check.cjs：v1多宽度文档尺寸检查。
+- shell-desktop.png、shell-mobile.png、shell-v3-placeholder.png：已人工查看桌面/移动截图。
+- resource-results.json：早期19个直接工作台引用资源无HTTP错误；console404已定位为/favicon.ico。
+测试用 Playwright 仅安装在临时目录，没有给仓库新增测试框架或改变依赖。
+
+只读 Codespaces 结果（未重复查询；不含任何凭据）
+- gh api repos/wzhong1979/socialops/codespaces/machines：成功，机器类别2核8GB和4核16GB。
+- gh api repos/wzhong1979/socialops/codespaces/devcontainers：成功，当时total_count=0。
+- gh api user/codespaces：403，需要codespace scope。
+- gh api repos/wzhong1979/socialops/codespaces/permissions_check：404，同时提示需要codespace scope。
+协调方处理授权；实际容器Linux安装、转发、HMR和无登录公共访问尚未验收，本机模拟不能替代这些环节。
+
+剩余环节与真实限制
+- Wayen 已转达用户允许把v2/v3应用代码合入并推送公开目标分支；此前公开范围阻塞已解除，本轮仍遵守只做本地提交的范围。
+- v2 main=e05269e939550bef7cd8c22dd2ae04691e95d348、v3 main=84e4452252134e00d118a1b7e3d4090a9660215f仍只有README，未导入无共同历史的仓库。
+- v2/v3仅完成插槽和“尚未接入”展示，绝不计为真实页面验收通过；源码到位后固定新SHA，分别迁入/提交并重测框架、CSS/@theme、资源和业务交互。
+- 当前没有可证明同栈的来源；若出现异构框架或重度主题冲突，按Wayen定稿重新评估独立Vite入口+同源iframe，工作台链接target=_top。
+- 现有工作台继续是固定用户/演示样本；真实登录、社媒发布、AI生成、持久化没有因此接通。
+- favicon.ico 404、外部Google Fonts依赖和工作台预编译bundle缺少可重建源码是原有情况，未扩大本次改动。
+- 未完整验证视频播放、无障碍读屏、实际云端环境或依赖安全审计；本次已测试键盘、焦点、移动布局和减少动画CSS作用域，不宣称完整产品验收。
+- 等实际v2/v3接入后，由协调方/Wayen安排云端预览、产品测试、整体Review及最终Codespaces发布与无登录验收，不自行合并或发布。

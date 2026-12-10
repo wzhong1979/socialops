@@ -1,0 +1,139 @@
+SocialOps 三版首页集成预检（准备阶段，尚未实施架构或交互变更）
+历史快照：本报告记录首次准备阶段；随后收到 Phase 2 架构与公开导入授权，最新状态见 homepage-phase2-20261210.txt 与 codespaces-startup.txt。
+时间：2026-12-10，Asia/Shanghai；机器：本机 Windows。
+
+1. 可复核结论
+
+基准远端 codex/backup-homepage-20261207 仍为 d8795127e8efc30f309342bcf57e66718a11b1fe，无更新。
+本工作区已从该提交建立 codex/homepage-three-version-integration-20261210。
+进入时工作区干净、HEAD=67dcd6a875fc920ea51546aa27b7d1a07065f68e，原工作区分支 wzhong1979/SocialOps-Homepage-Integration 保留。
+main 和其他两个现有 worktree 未更改；未提交、推送、开 PR、合并或发布。
+
+来源版本                         已核对的 main 提交
+wzhong1979/Soctal-Ops-v2           e05269e939550bef7cd8c22dd2ae04691e95d348
+wzhong1979/Soctal-Ops-v3           84e4452252134e00d118a1b7e3d4090a9660215f
+
+两个来源提交都是 Initial commit，git ls-tree -r HEAD 均只有 README.md，且 README blob 相同：2241000802112f1409325030f8b587152b14e459。
+远端 heads/tags 核对仅发现 main；没有可集成的 package.json、入口、源码、资源、API 或授权文件。
+因此 v2/v3 的架构、依赖、资源路径、API、登录行为、许可均不能判断，不能据 README 假定与基准兼容。
+已向协调方报告源码缺失，需要正确来源或上传完成后的新提交，再重新固定 SHA。
+
+2. 基准架构、资源和 API
+
+首页：index.html -> src/main.tsx -> src/App.tsx；React SPA，没有路由依赖。
+LanguageProvider 中英切换；Navbar 锚点；FAQ 本地 React 状态。
+package-lock.json v3 存在；实装版本包括 React 19.3.1、Vite 8.4.1、Tailwind 4.3.5、TypeScript 7.0.2。
+package.json 声明 motion、lucide-react、@tailwindcss/vite、@vitejs/plugin-react 等；三版合并后必须重新统一并锁定依赖。
+npm run lint 实际是 tsc --noEmit，没有 ESLint，也没有现成单元/E2E 测试脚本。
+
+工作台：public/saas/index.html，独立 HTML、传统脚本/CSS，以及已打包的 assets/react/main.matrix-v2.js。
+它不是此次缺失的 Soctal-Ops-v2 首页；不要将这个名称当成第二版来源。
+保留其完整 public/saas 树、脚本加载顺序、window.matrixBase / mBase、哈希路由及字体许可。
+预编译 React 工作台 bundle 没有对应可重建源工程，宜原样保留，避免借首页集成重构它。
+
+静态资源：public/assets 下的案例图、工作流视频、PDF；src/assets/images 下五张图通过 Vite 自定义插件原样复制至 dist/src/assets。
+基准使用根绝对 URL，不能直接假定支持 GitHub Pages 的 /repo/ 子路径。
+首页字体来自 fonts.googleapis.com / fonts.gstatic.com，存在外网可达性依赖；工作台 Inter/Outfit 字体随仓库提供 OFL 文本。
+CONTACT_URL 是外站 https://growinplay.xyz/matrix/site/#contact；LOGIN_URL=/saas/login.html，WORKSPACE_URL=/saas/。
+没有在本次验证中提交外站表单或验证外站业务效果。
+
+首页无需 API key。package.json 虽包含 express、dotenv、@google/genai，但 src 和预览 API 没有实际引用它们；未发现服务端入口。
+.env.example 的 GEMINI_API_KEY / APP_URL 是占位模板，不是运行此静态演示的必要条件。
+public/saas/api/bootstrap.js 注入固定 operator 演示用户；api/preview.js 在浏览器拦截同源 /saas/api/* 请求，返回 sample-data.json 的演示记录。
+GET overview 已验证与样本一致；非 GET 写入返回 403（logout 特例除外）；未知 GET 回 {}。
+这只是演示，不代表接通真实社媒、AI、持久化、身份验证或团队隔离服务；不应为无登录演示加入真实凭据。
+
+3. 本机可复现运行与实测
+
+本机 PATH 起初没有 node/npm，复用了已安装的 Codex Node 运行时，没有安装系统全局软件。
+Node 24.22.1；corepack npm 12.2.3。
+PowerShell：
+  $env:PATH='C:\Users\zhong\AppData\Local\OpenAI\Codex\runtimes\cua_node\76f5b5935a63c7ba\bin;'+$env:PATH
+  corepack npm ci --no-audit --no-fund
+  corepack npm run lint
+  corepack npm run build
+  corepack npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+  corepack npm run dev -- --host 127.0.0.1 --port 4174 --strictPort
+
+依赖安装：180 packages，成功；npm 12 提示阻止了 genai/esbuild/protobufjs 的生命周期脚本，但本次构建正常。
+类型检查：通过。
+生产构建：通过，1677 modules，JS 461.49 kB（gzip 143.74 kB）、CSS 84.62 kB（gzip 13.91 kB）。
+Vite 对配置中的 __dirname 发出未来 native configLoader 兼容警告，不阻断当前构建。
+未执行 npm audit，本报告不宣称依赖安全审计完成。
+
+使用已安装 Chrome 的 Playwright headless 做真实浏览器检查，最终结果 6 项通过、1 项真实失败：
+- 生产首页：中英切换、document.lang/title、FAQ 展开、7 个导航锚点全部通过。
+- 7 个首页 img 资源均 HTTP 200 且 image MIME；1440px 桌面无横向溢出。
+- 390x844 移动端菜单、工作台入口可见、点击后收起通过；document.scrollWidth=390。
+- 生产工作台 /saas/ 无需登录，8 个唯一侧栏哈希路由均可渲染内容：chat/accounts/overview/chat/video-templates/publishing/media/analytics/settings。
+- 演示登录页提交进入 /saas/?#overview；模拟读取返回样本、模拟写入拒绝 403，通过。
+- dev 首页及 /saas/index.html 工作台通过。
+- 真实失败：dev GET /saas/ 返回 HTTP 200，但内容是首页 #root 而非工作台 #main；生产 preview 的同一路径正常。
+  这使 dev 中的 WORKSPACE_URL 和演示登录表单目录跳转落到首页。需在确认后修复 Vite dev 目录入口解析，并增加回归检查。
+
+浏览器没有 pageerror。另有两个非阻断 console 404，已定位为 dev/preview 各自的 /favicon.ico；19 个工作台直接引用的样式/脚本/图片/视频资源检查无失败。
+导航期间四段演示视频报告 net::ERR_ABORTED，没有对应 HTTP 错误；本次没有完整验证视频播放/编解码。
+没有把本次自动化冒烟视作 WINMSI-DESIGN&TEST 的产品验收或 WINMSI-REVIEW 的整体审查。
+
+验证脚本和证据（本机临时目录保留）：
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\browser-check\check.cjs
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\browser-check\resource-check.cjs
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\browser-results.json
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\resource-results.json
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\baseline-desktop.png
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\baseline-mobile.png
+C:\Users\zhong\AppData\Local\Temp\socialops-preflight-20261210\baseline-workbench.png
+初次测试的 API 校验脚本错误已改正：样本 JSON 必须由 Playwright request 直接读取，浏览器里的 fetch 会被演示拦截器处理。
+最终 browser-results.json 仅保留一个真实 dev 路由失败，初始结果另存 browser-results-initial.json 供追溯。
+脚本依赖在临时 browser-check/node_modules，不改动仓库依赖或锁文件。
+本次服务器均仅绑定 127.0.0.1，报告完成时关闭；不开放公网端口。
+
+4. 集成候选方案（等待 WINMSI-Wayen 确认，不作为已定架构）
+
+建议默认 / 保留基准首页，顶部显示清晰的 V1/V2/V3 三个链接；另两版候选路径 /versions/v2/ 和 /versions/v3/；/saas/ 保留基准工作台。
+如果来源确认为兼容的前端项目，优先采用 Vite 多 HTML 入口，各版独立 React root、HTML 和样式文档，通过普通链接整页切换。
+这样避免三个不同全局 CSS、字体、动画或状态同时污染同一 document，也不必为版本切换引入 React Router 或 iframe。
+来源未交付前，不决定它们必须使用同一 bundler；如果实际来源是不同框架，应重新比较独立构建到固定子目录的方案。
+确认项目依赖与许可后，按固定来源 SHA 导入 src/versions/v2、src/versions/v3 和各自资源命名空间，并保留来源追溯说明。
+逐项改写来源根绝对资源 URL、内部锚点、工作台入口、外链；独立验证每个版本直达/刷新/回退/资源 MIME，不能仅测试 HTTP200。
+开发服务器需对各目录入口明确映射或重定向到对应 index.html；不能依赖 SPA fallback。
+生产 dist 应含根首页、两个版本 HTML、完整 saas/ 和所有 assets；根路径静态托管或 Codespaces 单个预览端口可用。
+GitHub Pages /repo/ 子路径、真实后端、SSO、付费 AI、OAuth 和持久化不在此候选方案中自动成立。
+
+5. Codespaces 只读预检与启动候选
+
+当前 gh 登录为 wzhong1979，拥有 repo/workflow/read:org/gist scopes，没有 codespace scope。
+GET repos/wzhong1979/socialops/codespaces/machines 成功，可见 2核8GB32GB 与 4核16GB32GB 机器。
+GET repos/wzhong1979/socialops/codespaces/devcontainers 成功，total_count=0。
+GET user/codespaces 失败 403，提示需要 codespace scope；permissions_check GET 失败 404 并提示同一 scope。
+所以只能确认部分 Codespaces 元数据可读，不能声称实例列表/创建权限、额度或无登录公共访问已就绪。
+没有刷新授权、创建 Codespace、改变端口 visibility 或发布。
+
+在发布阶段授权完成后，建议固定 Node 24.22.1 与 npm 12.2.3，提交单一 devcontainer 配置并保留现有 lockfile。
+可选基础镜像 node:24.22.1-bookworm（若采用 devcontainers/javascript-node:24 则另锁定镜像 digest）；容器内先准备 npm 12.2.3。
+复现命令：
+  npm ci --no-audit --no-fund
+  npm run lint
+  npm run build
+  npm run preview -- --host 0.0.0.0 --port 3000 --strictPort
+当前这个生产预览路径已本机实测，且可避开 dev /saas/ 的既有缺陷。
+开发命令 npm run dev -- --host 0.0.0.0 --port 3000 --strictPort 需先修复目录入口后再推荐用于完整三版工作流。
+未来 devcontainer 可 forwardPorts:[3000]，启动后先保持 private；仅由 WINMSI-CodeX 在授权的发布阶段调整并做无登录验收。
+Vite allowedHosts 如需适配 Codespaces，只允许当前确切 CODESPACE_NAME-3000.APP_DOMAIN 主机，不建议全局 allowedHosts:true。
+当前未在实际 Codespaces 内验证 Linux/npm 安装、HMR、主机检查、端口转发或匿名访问，不能把本机通过等同云环境验收。
+
+6. 风险、决策与后续验收顺序
+
+阻塞：v2/v3 只有 README，需真实源码和新 SHA。
+授权：GitHub 元数据确认 socialops 为 public，两个来源均 private；GitHub 拉取权限不等于同意公开，需协调方确认可向目标仓库导入公开。
+许可：目标 GitHub license=null，来源没有 LICENSE；需确认代码、截图、品牌案例和视频使用权，保留随附字体 OFL。未作法律判断。
+待确认交互：默认版本是否保持基准、版本路径/标签、顶部切换位置、是否需跨版保留语言/滚动状态。当前建议不新增共享状态；语言初始值保持基准中文。
+基准缺陷：Vite dev /saas/ 目录回退首页；另有 favicon 404 和未来 configLoader 警告。
+发布约束：当前凭据缺 codespace scope；候选 devcontainer 和云端无登录验收尚未实现。
+
+推荐回归：三版生产 HTML 直达/刷新/切换/回退、全量资源存在和正确 MIME、中英切换、所有 CTA/工作台入口、360/390/768/1440 宽度、键盘与焦点、减少动画偏好、锚点无遮挡、图片/视频加载、浏览器控制台/请求、工作台8路由、模拟写入403。
+保留基准公共工作台文件哈希或 git diff 检查；新三版脚本不得进入工作台 document 或替换其 fetch 拦截边界。
+按顺序推进：源码/方案确认 -> 实现与功能实测 -> WINMSI-DESIGN&TEST 产品测试 -> WINMSI-REVIEW 整体审查 -> WINMSI-CodeX Codespaces 发布和无登录验收。
+不自行合并或发布；未来若由我打开 PR，继续负责其 checks、review 和修复直至可合并。
+
+此报告是本地未提交的准备材料。应用源码、配置、package.json 与 lockfile 均未改动。
