@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-home-version="v3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6C50F6">
+  <script>
+    (function () {
+      var ids = ['lavender-press','newsprint','night-edition','gazette-mono','swiss-poster','forest-ochre','riso-pastel'];
+      var t = 'lavender-press';
+      var l = 'zh';
+      try {
+        var s = localStorage.getItem('matrix.folio.theme.v1');
+        if (ids.indexOf(s) > -1) t = s;
+        var sl = localStorage.getItem('matrix.folio.lang.v1');
+        if (sl === 'zh' || sl === 'en') l = sl;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    })();
+  </script>
+  <title>Matrix Social Studio — 多平台社媒矩阵运营平台</title>
+  <meta name="description" content="Matrix Social Studio 多平台社媒矩阵运营平台：把 TikTok、Instagram、X、YouTube、Facebook、Reddit 与 Threads 账号放进同一个后台，实现 AI 结构化内容生成、日历排期发布、日常暖号互动与分账号数据复盘。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Matrix Social Studio">
+  <meta property="og:title" content="Matrix Social Studio — Multi-Platform Social Matrix Operations">
+  <meta property="og:description" content="一人驾驭庞大社媒基建，引爆真实口碑增长。Unify 7 global social networks with AI structured creation, calendar auto-publishing, and live iPhone diagnostics.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matrix Social Studio — Multi-Platform Social Matrix Operations">
+  <meta name="twitter:description" content="7 global networks in one console: AI structured video creation, calendar auto-publishing, live screen diagnostics, and per-account analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">跳至正文内容</a>
+
+  <header class="band" role="banner">
+    <div class="band-inner">
+      <div class="band-left">
+        <span class="band-folio num" id="bandFolioLeft">002</span>
+        <span class="band-running" id="bandTitle">平台总览</span>
+      </div>
+      <div class="band-logo-wrap" aria-hidden="true">
+        <span class="logotype logotype--band">
+          <span class="logotype-brand">matrix</span><span class="logotype-rule"></span><span class="logotype-title">Social Studio</span><span class="logotype-year">2026</span>
+        </span>
+      </div>
+      <div class="band-right">
+        <nav class="pager-nav" data-i18n-aria="pagerNavAria" aria-label="章节导航" aria-keyshortcuts="j k 1 2 3 4 5 6 7 8 9 0 g Escape">
+          <span class="pager-label" data-i18n="pagerLabel">章节</span>
+          <ol class="pager-list pager-desktop" id="pagerList">
+            <span class="pager-circle" id="pagerCircle" aria-hidden="true"></span>
+            <li><a class="pager-link" href="#s01" data-sec="0" aria-current="true">01</a></li>
+            <li><a class="pager-link" href="#s02" data-sec="1">02</a></li>
+            <li><a class="pager-link" href="#s03" data-sec="2">03</a></li>
+            <li><a class="pager-link" href="#s04" data-sec="3">04</a></li>
+            <li><a class="pager-link" href="#s05" data-sec="4">05</a></li>
+            <li><a class="pager-link" href="#s06" data-sec="5">06</a></li>
+            <li><a class="pager-link" href="#s07" data-sec="6">07</a></li>
+            <li><a class="pager-link" href="#s08" data-sec="7">08</a></li>
+            <li><a class="pager-link" href="#s09" data-sec="8">09</a></li>
+            <li><a class="pager-link" href="#s10" data-sec="9">10</a></li>
+          </ol>
+          <div class="pager-mobile">
+            <button type="button" class="pager-step" id="pagerPrev" data-i18n-aria="pagerPrevAria" aria-label="上一章">←</button>
+            <button type="button" class="pager-toggle" id="pagerToggle" aria-expanded="false" aria-controls="pagerMenu">
+              <span data-i18n="pagerMobilePrefix">章节</span> <span class="num" id="pagerMobileNum">01</span> / 10
+            </button>
+            <button type="button" class="pager-step" id="pagerNext" data-i18n-aria="pagerNextAria" aria-label="下一章">→</button>
+          </div>
+        </nav>
+        <span class="band-folio num" id="bandFolioRight">003</span>
+        <span class="band-sep" aria-hidden="true"></span>
+        <div class="band-actions">
+          <button type="button" class="band-btn band-btn--lang" id="langToggleBtn" data-i18n-aria="langSwitchAria" aria-label="切换为英文界面">
+            <span data-i18n="langSwitchLabel">EN</span>
+          </button>
+          <button type="button" class="band-btn" id="themePanelBtn" aria-expanded="false" aria-controls="themePanel" aria-haspopup="dialog">
+            <span class="band-btn-glyph" aria-hidden="true"></span>
+            <span class="band-btn-label" data-i18n="themeBtnLabel">主题面板</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="pager-dropdown" id="pagerMenu" hidden>
+    <ol id="pagerDropdownList"></ol>
+  </div>
+
+  <div class="grid-overlay" id="gridOverlay" aria-hidden="true">
+    <div class="grid-overlay-inner">
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- SECTION 01: OVERVIEW (HERO) -->
+    <section class="spread" id="s01" aria-labelledby="h01" data-sec-index="0" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="hero-masthead">
+            <span class="logotype logotype--hero">
+              <span class="logotype-brand">matrix</span><span class="logotype-rule"></span><span class="logotype-title">Social Studio</span><span class="logotype-year">2026</span>
+            </span>
+            <span class="micro-upper" style="color:var(--ink-3);" data-i18n="mastheadMeta">多平台社媒矩阵运营平台 · 7 大海外社媒 · 10 组真实客户实证 · 290 个实测账号样本</span>
+          </div>
+
+          <div class="hero-left">
+            <div>
+              <p class="kicker" data-i18n="s01Kicker">01 — 平台总览 · Matrix Social Studio</p>
+              <h1 class="headline-display" id="h01" tabindex="-1">
+                <span class="line"><span class="line-inner" data-i18n="s01H1L1">一人驾驭庞大</span></span>
+                <span class="line"><span class="line-inner" data-i18n="s01H1L2">社媒基建，引爆</span></span>
+                <span class="line"><span class="line-inner" data-i18n="s01H1L3">真实口碑增长。</span></span>
+              </h1>
+            </div>
+            <hr class="rule-strong" style="margin:0;">
+            <p class="lede" data-i18n="s01Lede">
+              将 TikTok、Instagram、X、YouTube、Facebook、Reddit 与 Threads 账号收归同一个后台：AI 按爆款结构生成全新成片、按日历准点自动直发、自然语言下发日常暖号任务，并在实体 iPhone 实时屏幕诊断与分账号复盘中沉淀复利增长。
+            </p>
+            <div class="action-row">
+              <button type="button" class="cta-primary" data-open-consult="team" data-i18n="s01CtaPrimary">预约演示与试运行 →</button>
+              <a href="#caseGalleryAnchor" class="cta-secondary" data-i18n="s01CtaSecondary">查看 10 组客户实测矩阵 ↓</a>
+              <a href="/saas/" target="_top" class="cta-secondary" data-so-workbench data-i18n="soWorkbench">进入工作台 →</a>
+              <a href="/saas/login.html" target="_top" class="cta-secondary" data-so-login data-i18n="soLogin">登录工作台</a>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="controls-row">
+              <span class="chart-subhead" data-i18n="s01ChartTitle">实测矩阵账号点阵图，每格代表 1 个在管账号</span>
+              <div class="seg-group" role="group" aria-label="Account matrix grouping">
+                <button type="button" class="seg-btn" data-matrix-mode="all" aria-pressed="true" data-i18n="s01ModeAll">全部</button>
+                <button type="button" class="seg-btn" data-matrix-mode="platform" aria-pressed="false" data-i18n="s01ModePlatform">按平台</button>
+                <button type="button" class="seg-btn" data-matrix-mode="industry" aria-pressed="false" data-i18n="s01ModeIndustry">按行业</button>
+                <button type="button" class="seg-btn" data-matrix-mode="scale" aria-pressed="false" data-i18n="s01ModeScale">按规模</button>
+              </div>
+            </div>
+            <div id="chart01"></div>
+            <div id="cap01"></div>
+          </div>
+
+          <div class="hero-kpi-strip" aria-label="Verified core metrics">
+            <div class="kpi-cell">
+              <span class="kpi-num num"><span id="kpi1Val" data-countup="150" data-decimals="0">150</span><span class="kpi-unit" data-i18n="kpi1Unit">亿+</span></span>
+              <span class="kpi-cap" data-i18n="kpi1Cap">全平台客户累计自然播放与有机分发曝光</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-num num"><span data-countup="5000" data-decimals="0">5,000</span><span class="kpi-unit" data-i18n="kpi2Unit">+</span></span>
+              <span class="kpi-cap" data-i18n="kpi2Cap">活跃营销矩阵账号，统一接入 7 大海外社媒</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-num num"><span data-countup="100" data-decimals="0">100</span><span class="kpi-unit" data-i18n="kpi3Unit">M+</span></span>
+              <span class="kpi-cap" data-i18n="kpi3Cap">累计为跨境品牌与出海 App 沉淀真实粉丝关注</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-num num"><span data-countup="5.3" data-decimals="1">5.3</span><span class="kpi-unit" data-i18n="kpi4Unit">%</span></span>
+              <span class="kpi-cap" data-i18n="kpi4Cap">DecorLife 核心号实测自然互动率（行业基线 1.8%）</span>
+              <span class="kpi-delta num" data-i18n="kpi4Delta">↑ 3.5 pp</span>
+            </div>
+          </div>
+
+          <p class="scroll-cue" data-i18n="scrollCue">向下滚动，或按 J / K 键浏览全部 10 组交互式矩阵洞察（按 G 切换 12 栏印刷网格）↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: 7 PLATFORMS & INDUSTRY BREAKDOWN -->
+    <section class="spread spread--spined" id="s02" aria-labelledby="h02" data-sec-index="1" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <h3 class="chart-subhead" style="margin-bottom:var(--s-3);" data-i18n="s02ChartATitle">7 大海外社媒平台接入构成（100% 堆叠分布）</h3>
+            <div id="chart02a"></div>
+            <div id="cap02a"></div>
+
+            <h3 class="chart-subhead" style="margin-top:var(--s-6);margin-bottom:var(--s-3);" data-i18n="s02ChartBTitle">四大核心业务场景账号分布（可排序）</h3>
+            <div id="chart02b"></div>
+            <div id="cap02b"></div>
+          </div>
+
+          <div class="page-right page-headline-first">
+            <p class="kicker" data-i18n="s02Kicker">02 — 七大平台统一后台</p>
+            <h2 class="headline-h2" id="h02" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s02H2L1">同一套工作台，</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s02H2L2">打通七大海外</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s02H2L3">社媒矩阵账号。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p data-i18n="s02P1">Matrix 将 TikTok、Instagram、X (Twitter)、YouTube、Facebook、Reddit 与 Threads 全部纳入统一台账。运营人员在单一视图即可查看所有账号的在线状态、粉丝增量、作品数量与「对标博主」备注。</p>
+                <p data-i18n="s02P2">从阿里国际站 23 个 TikTok 细分选品号，到单工作区 99 个 X 测评账号与 45 账号跨六大平台代运营矩阵，系统按「项目 - 账号 - 日期」规范隔离每一份素材，彻底杜绝多号混发同片。</p>
+              </div>
+              <div>
+                <p data-i18n="s02P3">左侧汇总表追踪了 10 组标杆客户共 290 个实测账号的赛道分布与月均产出。将第 01 章总览点阵图切换至「按行业」后，悬停或聚焦本页任意表格行即可实时联动高亮对应账号集群。</p>
+                <p data-i18n="s02P4">每一幅图表下方均提供「查看数据表」展开按钮，确保可视化图形与结构化明细数据同步透明呈现。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Matrix SaaS Workspace Preview (Full-Width Stage) -->
+          <div class="page-full showcase-band" id="saasConsoleAnchor">
+            <div class="showcase-band-head">
+              <p class="kicker" data-i18n="scKicker">MATRIX SAAS 工作台真实界面</p>
+              <h3 class="showcase-band-title" data-i18n="scTitle">从运营总览、项目会话到数据分析 · 全链路一屏掌控</h3>
+              <p class="showcase-band-sub" data-i18n="scSub">支持点击左侧 7 大功能模块、切换团队/百号工作区、检索账号，以及在近 7 天 / 近 30 天监测视图间实时切换。</p>
+            </div>
+            <div id="saasConsoleStage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DUMBBELL EFFICIENCY COMPARISON -->
+    <section class="spread spread--spined" id="s03" aria-labelledby="h03" data-sec-index="2" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <p class="kicker" data-i18n="s03Kicker">03 — 效能跃迁对比</p>
+            <h2 class="headline-h2" id="h03" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s03H2L1">用哑铃图直击</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s03H2L2">传统手工与矩阵</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s03H2L3">自动化的效能差。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p data-i18n="s03P1">传统社媒运营往往陷入反复剪辑、手动切换设备、错漏发后外链与人工刷屏暖号的低效泥潭。哑铃图中空心圆标注传统手工基线，实心圆锚定接入 Matrix Social Studio 后的实测达标率。</p>
+                <p data-i18n="s03P2">紫罗兰连接线代表关键能力跃升——多号零混发隔离率升至 99%（+45 pp）、实体设备实时巡检达 98%（+76 pp）、单人覆盖 30+ 账号能力提升 +73 pp；朱红线则清晰呈现重复人工剪辑耗时从 68% 骤降至 14%。</p>
+              </div>
+              <div>
+                <p data-i18n="s03P3">点击右侧分段排序按钮，可按 Matrix 表现、净提升幅度或传统基线平滑重排全部 8 项指标，配对的数据明细表也会实时同步排序。</p>
+                <p data-i18n="s03P4">通过 AI 拆解爆款结构自动生成全新画面与文案，搭配 12 类视频模板（开箱、对比、静奢建筑、AI 数字人口播等），极小团队也能持续高频产出优质本地化内容。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-right">
+            <div class="controls-row">
+              <span class="chart-subhead" data-i18n="s03ChartTitle">传统手工运营 vs Matrix 自动化矩阵（8 项核心指标）</span>
+              <div class="seg-group" role="group" aria-label="Dumbbell chart sort">
+                <button type="button" class="seg-btn" data-dumb-sort="matrix" aria-pressed="true" data-i18n="s03SortMatrix">按 Matrix 表现</button>
+                <button type="button" class="seg-btn" data-dumb-sort="delta" aria-pressed="false" data-i18n="s03SortDelta">按提升幅度</button>
+                <button type="button" class="seg-btn" data-dumb-sort="manual" aria-pressed="false" data-i18n="s03SortManual">按传统基线</button>
+              </div>
+            </div>
+            <div id="chart03"></div>
+            <div id="cap03"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SIGNATURE ROTATED-NUMERAL KPI BARS -->
+    <section class="spread spread--spined" id="s04" aria-labelledby="h04" data-sec-index="3" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left spread-04-left">
+            <div class="limits-lead-stat" id="limitsLeadStat">
+              <span class="micro-upper" id="limitsLeadKicker">实证样本 · 全部实证（n = 290 账号）</span>
+              <span class="limits-lead-num num" id="limitsLeadNum">94 %</span>
+              <p class="lede" id="limitsLeadCap" style="max-width:34ch;">在全部 290 个客户实测账号中实现稳定排期直发与暖号闭环，68% 达成自然破万或目标互动率，仅 6% 触发风控暂停需人工复核。</p>
+            </div>
+            <div>
+              <hr class="rule-strong" style="margin-top:0;">
+              <div class="body-cols">
+                <div>
+                  <p data-i18n="s04P1">本页采用旋转大字百分比柱状图，实时对比不同标杆客户的矩阵运行构成。点击右侧任一客户实证标签，三根主柱高度、旋转滚动大数字与左侧核心指标摘要将同步联动更新。</p>
+                  <p data-i18n="s04P2">在阿里国际站实操中，团队将穿戴甲、水晶手串、DIY 贺卡、露营装备拆为 23 个独立垂直号，两月发布 580 条视频，跑出 167 条破万与 41 条破十万播放爆款，累计收割 1,625 万+ 自然曝光。</p>
+                </div>
+                <div>
+                  <p data-i18n="s04P3">在谷音 33 台实体 iPhone 矩阵与某 AI 工具 99 个 X 账号矩阵中，全量账号保持 99% 在线活跃，风控异常即刻自动暂停并在总览预警，让团队把精力聚焦于放大跑出来的爆款账号。</p>
+                  <p data-i18n="s04P4">支持点击柱条或使用键盘左右方向键逐项检视精准占比与对比基线差值。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-right page-headline-first">
+            <p class="kicker" data-i18n="s04Kicker">04 — 标杆客户实证表现</p>
+            <h2 class="headline-h2" id="h04" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s04H2L1">按客户实证切换，</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s04H2L2">实时检视矩阵</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s04H2L3">产出与执行构成。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="controls-row">
+              <div class="seg-group" role="group" aria-label="Filter client benchmarks">
+                <button type="button" class="seg-btn" data-limit-client="all" aria-pressed="true" data-i18n="s04BtnAll">全部实证</button>
+                <button type="button" class="seg-btn" data-limit-client="alibaba" aria-pressed="false" data-i18n="s04BtnAlibaba">阿里国际站</button>
+                <button type="button" class="seg-btn" data-limit-client="guyin" aria-pressed="false" data-i18n="s04BtnGuyin">谷音实机</button>
+                <button type="button" class="seg-btn" data-limit-client="decorlife" aria-pressed="false" data-i18n="s04BtnDecor">DecorLife</button>
+                <button type="button" class="seg-btn" data-limit-client="aix" aria-pressed="false" data-i18n="s04BtnAiX">AI 百号 X 矩阵</button>
+              </div>
+            </div>
+            <p class="sr-only" id="limitsLive" aria-live="polite"></p>
+            <div id="chart04"></div>
+            <div id="cap04"></div>
+          </div>
+
+          <!-- All 10 Verified Client Matrix Cases Vertical Screenshot Gallery -->
+          <div class="page-full showcase-band" id="caseGalleryAnchor">
+            <div class="showcase-band-head">
+              <p class="kicker" data-i18n="cgKicker">全 10 组客户实测矩阵案例集</p>
+              <h3 class="showcase-band-title" data-i18n="cgTitle">按客户纵向切换，查看各账号与系统后台实拍截图</h3>
+              <p class="showcase-band-sub" data-i18n="cgSub">10 组客户案例完整收录 · 左侧切换客户，右侧核对 61 张真机主页与后台原图</p>
+            </div>
+            <div id="caseGalleryStage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SCROLL-DRAWN 6-STEP WORKFLOW TIMELINE -->
+    <section class="spread spread--spined" id="s05" aria-labelledby="h05" data-sec-index="4" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <p class="kicker" data-i18n="s05Kicker">05 — 六步运营闭环</p>
+            <h2 class="headline-h2" id="h05" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s05H2L1">从定方向到看结果，</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s05H2L2">六步跑通自然</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s05H2L3">流量增长飞轮。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p data-i18n="s05P1">Matrix 将复杂的多账号社媒运营收敛为清晰的六步闭环：01 定方向 → 02 配账号 → 03 做内容 → 04 排期发布 → 05 日常活跃 → 06 看结果。右侧 SVG 增长轨迹随页面滚动实时绘制，直观呈现矩阵从冷启动到稳定放量的成熟度爬坡。</p>
+              </div>
+              <div>
+                <p data-i18n="s05P2">点击右侧时间轴上的任意方形节点（或用键盘左右方向键切换），下方详情卡片将同步展示对应后台模块、具体操作机制与业务价值。</p>
+              </div>
+            </div>
+
+            <div class="timeline-detail" id="timelineDetail" aria-live="polite"></div>
+          </div>
+
+          <div class="page-right">
+            <h3 class="chart-subhead" style="margin-bottom:var(--s-3);" data-i18n="s05ChartTitle">矩阵增长成熟度轨迹与六步功能闭环节点</h3>
+            <div id="chart05a"></div>
+            <div id="chart05b" class="timeline-axis-wrap"></div>
+            <div id="cap05"></div>
+          </div>
+
+          <!-- Content Workflow (4 Tabs) + Finished Video Reels Showcase -->
+          <div class="page-full showcase-band" id="contentWorkflowAnchor">
+            <div id="contentWorkflowStage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: STICKY SCROLLYTELLING GROWTH COLUMNS -->
+    <section class="spread spread--spined" id="s06" aria-labelledby="h06" data-sec-index="5" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid scrolly-grid-mid">
+          <div class="page-left">
+            <p class="kicker" data-i18n="s06Kicker">06 — 复合放量演进</p>
+            <h2 class="headline-h2" id="h06" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s06H2L1">随滚动拆解百号</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s06H2L2">矩阵八周复合</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s06H2L3">自然流量爬坡。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <p class="body-single" data-i18n="s06LeadBody">左侧固定叙事步骤随滚动自动联动右侧堆叠柱状图，演示多平台矩阵在 8 周内如何从冷启动验证（92 万曝光）逐级放量至 2,390 万+ 预测曝光；您也可随时开关任意渠道图例或切换绝对值 / 占比视图。</p>
+
+            <div class="scrolly-mobile-tabs">
+              <div class="seg-group" role="group" aria-label="Growth phase selector">
+                <button type="button" class="seg-btn" data-step-tab="0" aria-pressed="true" data-i18n="s06Tab0">W1–W2 冷启</button>
+                <button type="button" class="seg-btn" data-step-tab="1" aria-pressed="false" data-i18n="s06Tab1">W3–W5 爆款</button>
+                <button type="button" class="seg-btn" data-step-tab="2" aria-pressed="false" data-i18n="s06Tab2">W6–W8 全域</button>
+              </div>
+            </div>
+
+            <div class="scrolly-steps" id="scrollySteps">
+              <button type="button" class="scrolly-step is-active" data-step="0" aria-pressed="true">
+                <span class="micro-upper" data-i18n="s06Step0Kicker">阶段 01 · 冷启动验证与暖号养权</span>
+                <span class="scrolly-step-title" data-i18n="s06Step0Title">W1–W2：自然语言暖号与社群权重沉淀</span>
+                <span class="scrolly-step-body" data-i18n="s06Step0Body">聚焦「X 百号声量」与「FB / Reddit 社区」渠道。参考 Pixverse 与 Facebook 客户实践，通过「浏览 → 搜索 → 关注 → 温和参与讨论」建立真实账号画像，避免新号冷启直接硬发导致限流。</span>
+              </button>
+              <button type="button" class="scrolly-step" data-step="1" aria-pressed="false">
+                <span class="micro-upper" data-i18n="s06Step1Kicker">阶段 02 · 爆款结构复制放量</span>
+                <span class="scrolly-step-title" data-i18n="s06Step1Title">W3–W5：TikTok 垂直细分矩阵接管主增长</span>
+                <span class="scrolly-step-body" data-i18n="s06Step1Body">高亮「TikTok 短视频」核心增长极。参考阿里国际站 16 个细分选品号与 LIFEFRIEND 4 组 AI 数字人医生/主妇人设号，复用已验证的高互动视频结构批量成片，单周曝光跃升至百万级。</span>
+              </button>
+              <button type="button" class="scrolly-step" data-step="2" aria-pressed="false">
+                <span class="micro-upper" data-i18n="s06Step2Kicker">阶段 03 · 七平台协同与预测放量</span>
+                <span class="scrolly-step-title" data-i18n="s06Step2Title">W6–W8e：全渠道复利协同与规模扩号</span>
+                <span class="scrolly-step-body" data-i18n="s06Step2Body">恢复全部 4 条内容渠道全彩展示，叠加 Instagram Reels 静奢视觉、YouTube Shorts 教程与赛事混剪；右侧斜线柱条清晰标示第 8 周扩号后的自然流量预测区间。</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="page-right">
+            <div class="scrolly-sticky">
+              <div class="scrolly-phase-strip" id="volPhaseStrip" aria-live="polite"></div>
+              <div class="controls-row">
+                <div id="volumeLegend" class="seg-group" style="gap:6px;" role="group" aria-label="Toggle channel series"></div>
+                <div class="seg-group" role="group" aria-label="Column view mode">
+                  <button type="button" class="seg-btn" data-vol-mode="abs" aria-pressed="true" data-i18n="s06ModeAbs">绝对曝光量</button>
+                  <button type="button" class="seg-btn" data-vol-mode="share" aria-pressed="false" data-i18n="s06ModeShare">渠道占比</button>
+                </div>
+              </div>
+              <div id="chart06"></div>
+              <div id="cap06"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: FULL-WIDTH SCENARIO × PLATFORM HEATMAP -->
+    <section class="spread" id="s07" aria-labelledby="h07" data-sec-index="6" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-full">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s-6);align-items:end;">
+              <div>
+                <p class="kicker" data-i18n="s07Kicker">07 — 能力与平台适配热力图</p>
+                <h2 class="headline-h2" id="h07" tabindex="-1">
+                  <span class="line"><span class="line-inner" data-i18n="s07H2L1">十类出海业务场景，</span></span>
+                  <span class="line"><span class="line-inner" data-i18n="s07H2L2">精准匹配高回报</span></span>
+                  <span class="line"><span class="line-inner" data-i18n="s07H2L3">海外社媒矩阵。</span></span>
+                </h2>
+              </div>
+              <div class="body-cols">
+                <div>
+                  <p data-i18n="s07P1">全幅 10×5 热力矩阵量化了跨境选品、AI 工具百号测评、出海 App 静奢视觉、大健康数字人口播与越野汽配 DIY 等十类真实业务在各平台的实战适配度。点击任意列头即可实时排序，或拖动阈值滑块筛选高分组合。</p>
+                </div>
+                <div>
+                  <p data-i18n="s07P2">每个单元格均支持鼠标十字准星聚焦、悬停对比综合推荐分差，以及完整的键盘方向键网格导航；移动端自动冻结首列名称便于横向比对。</p>
+                </div>
+              </div>
+            </div>
+
+            <hr class="rule-strong">
+
+            <div class="controls-row">
+              <label class="range-control" for="hmThreshold">
+                <span><span data-i18n="s07ThreshPre">高亮适配度不低于</span> <strong id="hmThresholdVal" class="num">0</strong> <span data-i18n="s07ThreshSuf">分</span></span>
+                <input type="range" id="hmThreshold" min="0" max="95" step="5" value="0">
+              </label>
+              <span class="mono-meta num" id="hmLiveCount" aria-live="polite">已高亮 50 / 50 格</span>
+            </div>
+
+            <div id="chart07"></div>
+            <div class="hm-ramp" aria-label="Heatmap color scale">
+              <span class="micro-upper" style="margin-right:var(--s-1);" data-i18n="s07RampLabel">适配度分档</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-100);"></span>0–39</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-200);"></span>40–54</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-300);"></span>55–69</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-400);"></span>70–79</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-500);"></span>80–89</span>
+              <span class="hm-ramp-item"><span class="hm-ramp-box" style="background:var(--violet-600);"></span>90+</span>
+            </div>
+            <div id="cap07"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: SAFETY WAFFLE & LIKERT CLIENT FEEDBACK -->
+    <section class="spread spread--spined" id="s08" aria-labelledby="h08" data-sec-index="7" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <div class="controls-row">
+              <h3 class="chart-subhead" data-i18n="s08WaffleTitle">10×10 账号环境隔离与风控保护覆盖（每 100 账号）</h3>
+              <div class="seg-group" role="group" aria-label="Isolation tier selector">
+                <button type="button" class="seg-btn" data-waffle-seg="all" aria-pressed="true" data-i18n="s08WaffleAll">全部规模</button>
+                <button type="button" class="seg-btn" data-waffle-seg="pilot" aria-pressed="false" data-i18n="s08WafflePilot">小规模</button>
+                <button type="button" class="seg-btn" data-waffle-seg="team" aria-pressed="false" data-i18n="s08WaffleTeam">团队矩阵</button>
+                <button type="button" class="seg-btn" data-waffle-seg="cluster" aria-pressed="false" data-i18n="s08WaffleCluster">百号实机</button>
+              </div>
+            </div>
+            <div class="waffle-stage">
+              <div id="chart08a"></div>
+              <div class="waffle-stat-box">
+                <div class="waffle-rot-frame" id="waffleRotStat"></div>
+                <p class="fig-text" style="max-width:20ch;" data-i18n="s08WaffleCap">每 100 个在管账号中已配置独立硬件或指纹隔离环境</p>
+              </div>
+            </div>
+            <div id="cap08a"></div>
+
+            <div class="controls-row" style="margin-top:var(--s-6);">
+              <h3 class="chart-subhead" data-i18n="s08LikertTitle">合作客户上线 30 天运营体验李克特评估</h3>
+              <div class="seg-group" role="group" aria-label="Likert sort">
+                <button type="button" class="seg-btn" data-likert-sort="original" aria-pressed="true" data-i18n="s08LikertOrig">默认顺序</button>
+                <button type="button" class="seg-btn" data-likert-sort="agree" aria-pressed="false" data-i18n="s08LikertAgree">按认同度排序</button>
+              </div>
+            </div>
+            <div id="chart08b"></div>
+            <div id="cap08b"></div>
+          </div>
+
+          <div class="page-right page-headline-first">
+            <p class="kicker" data-i18n="s08Kicker">08 — 安全隔离与实证口碑</p>
+            <h2 class="headline-h2" id="h08" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s08H2L1">一机一号底层隔离，</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s08H2L2">护航百号矩阵</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s08H2L3">合规稳定长跑。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p data-i18n="s08P1">面对企业最关注的多号安全问题，Matrix 在权限、素材与物理设备三层构建防线：账号登录凭证仅对本团队成员可见；素材库强制按「项目 - 账号 - 日期」隔离归档，杜绝混发。</p>
+                <p data-i18n="s08P2">对高安全需求客户（如谷音 33 账号矩阵），支持「一机一号」独立实体 iPhone 托管，运营团队可在后台「高级诊断」直接预览每一块真机实时屏幕状态。</p>
+              </div>
+              <div>
+                <p data-i18n="s08P3">一旦任意账号在暖号或发布过程中遇到平台弹窗或风控征兆，自动化引擎将毫秒级暂停该账号队列并在总览标红提醒，完整保留秒级执行日志以供追溯。</p>
+                <p data-i18n="s08P4">下方 3 组实证数字浓缩了合作客户从验证期走向规模长跑的核心信任基石。</p>
+              </div>
+            </div>
+            <div class="evidence-summary-strip" aria-label="Safety and trust benchmarks">
+              <div class="evidence-stat">
+                <span class="evidence-stat-num num">99 / 99</span>
+                <span class="fig-text" data-i18n="s08Stat1Cap">AI 工具客户百号 X 矩阵实测在线活跃率</span>
+              </div>
+              <div class="evidence-stat">
+                <span class="evidence-stat-num num">33<span class="kpi-unit" data-i18n="s08Stat2Unit">台</span></span>
+                <span class="fig-text" data-i18n="s08Stat2Cap">实体 iPhone 7×24 实时屏幕巡检托管</span>
+              </div>
+              <div class="evidence-stat">
+                <span class="evidence-stat-num num">87<span class="kpi-unit">%</span></span>
+                <span class="fig-text" data-i18n="s08Stat3Cap">认同素材按账号隔离彻底杜绝串号混发</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: SCATTER & LIVE OLS REGRESSION -->
+    <section class="spread spread--spined" id="s09" aria-labelledby="h09" data-sec-index="8" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <p class="kicker" data-i18n="s09Kicker">09 — 规模效应回归分析</p>
+            <h2 class="headline-h2" id="h09" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s09H2L1">实时 OLS 回归验证</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s09H2L2">矩阵扩号带来的</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s09H2L3">曝光成本下降。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p><span data-i18n="s09P1Pre">通过 30 组跨行业矩阵运行快照的多形状散点图与实时最小二乘（OLS）线性回归可以看到：在当前筛选样本下，矩阵自动化成熟度每提高 1 分，单千次自然曝光综合成本指数平均下降 </span><strong data-slope>1.38 个基点</strong><span data-i18n="s09P1Suf">。</span></p>
+                <p data-i18n="s09P2">五种不同几何形状（圆、方、三角、菱形、空心环）确保即便在黑白公报主题下，跨赛道分布也一目了然。</p>
+              </div>
+              <div>
+                <p data-i18n="s09P3">使用右侧的行业开关与最低成熟度滑块筛选子集，回归斜率与拟合优度 R² 将实时重算，未入选样本淡化为背景参照。</p>
+                <p data-i18n="s09P4">键盘用户按 Tab 进入画布后，可通过上下左右方向键在活跃数据点之间按空间方位跳转检视。</p>
+              </div>
+            </div>
+            <div style="margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--rule);display:flex;gap:var(--s-6);flex-wrap:wrap;">
+              <div>
+                <span class="micro-upper" style="display:block;margin-bottom:4px;" data-i18n="s09SlopeLabel">OLS 实时回归斜率</span>
+                <span class="h3-sub num" id="scatterSlopeReadout">−1.38 点 / 成熟度分</span>
+              </div>
+              <div>
+                <span class="micro-upper" style="display:block;margin-bottom:4px;" data-i18n="s09R2Label">模型拟合优度</span>
+                <span class="h3-sub num" id="scatterR2Readout">R² 0.99</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-right">
+            <div class="controls-row">
+              <span class="chart-subhead" data-i18n="s09ChartTitle">综合曝光成本指数 (y) vs 矩阵成熟度评分 (x)，30 组快照</span>
+            </div>
+            <div class="controls-row">
+              <div class="seg-group" id="scatterSectors" role="group" aria-label="Toggle verticals"></div>
+              <label class="range-control" for="scatterMinScore">
+                <span><span data-i18n="s09MinLabel">最低成熟度</span> <strong id="scatterMinVal" class="num">0</strong></span>
+                <input type="range" id="scatterMinScore" min="0" max="85" step="5" value="0">
+              </label>
+              <label class="check-control" for="scatterTrendToggle">
+                <input type="checkbox" id="scatterTrendToggle" checked>
+                <span data-i18n="s09TrendToggle">显示 OLS 趋势线</span>
+              </label>
+            </div>
+            <div id="chart09"></div>
+            <div id="cap09"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: CLIENT INDEX TABLE, CSV EXPORT, PRICING & FAQ -->
+    <section class="spread spread--spined spread--compact" id="s10" aria-labelledby="h10" data-sec-index="9" data-reveal>
+      <div class="spread-container">
+        <div class="spread-grid">
+          <div class="page-left">
+            <h3 class="chart-subhead" style="margin-bottom:var(--s-4);" data-i18n="s10LeftTitle">小规模验证 90 天后客户扩号决策占比…</h3>
+            <div id="chart10a"></div>
+            <div id="cap10a"></div>
+          </div>
+
+          <div class="page-right page-headline-first">
+            <p class="kicker" data-i18n="s10Kicker">10 — 10 组真实客户实证与开通方案</p>
+            <h2 class="headline-h2" id="h10" tabindex="-1">
+              <span class="line"><span class="line-inner" data-i18n="s10H2L1">检索全部标杆矩阵，</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s10H2L2">导出实测台账或</span></span>
+              <span class="line"><span class="line-inner" data-i18n="s10H2L3">开启小规模验证。</span></span>
+            </h2>
+            <hr class="rule-strong">
+            <div class="body-cols">
+              <div>
+                <p data-i18n="s10P1">我们建议所有首次搭建社媒矩阵的团队走「小规模验证 → 锁定跑通模型 → 批量扩号」路线：先用 5–10 个细分账号跑通内容生成、日历直发与日常暖号闭环。</p>
+              </div>
+              <div>
+                <p data-i18n="s10P2">下方完整汇总了 10 组真实客户实测矩阵台账（支持关键词搜索、分类筛选、多列排序与一键导出 UTF-8 CSV），以及按账号规模透明定档的开通方案与常见问题解答。</p>
+              </div>
+            </div>
+            <div class="action-row" style="margin-top:var(--s-5);">
+              <button type="button" class="cta-primary" data-open-consult="pilot" data-i18n="s10CtaPrimary">申请 5–10 号小规模验证 →</button>
+              <a href="#pricingGrid" class="cta-secondary" data-i18n="s10CtaSecondary">对比 3 档矩阵方案 ↓</a>
+            </div>
+          </div>
+
+          <!-- Part B: Full-width searchable 10-client matrix index table -->
+          <div class="page-full" style="margin-top:var(--s-6);padding-top:var(--s-6);border-top:1px solid var(--ink);background:var(--paper);position:relative;z-index:2;">
+            <div class="controls-row">
+              <div>
+                <h3 class="h3-sub" data-i18n="s10TableTitle">10 组真实客户社媒矩阵实测索引表</h3>
+                <p class="mono-meta num" id="marketCount" aria-live="polite" style="margin-top:4px;"></p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;">
+                <label class="sr-only" for="marketSearch">Search clients</label>
+                <input type="search" id="marketSearch" class="text-input" data-i18n-placeholder="s10SearchPlaceholder" placeholder="搜索客户、平台或实测成果…">
+                <div class="seg-group" role="group" aria-label="Filter by category" id="marketCatFilters">
+                  <button type="button" class="seg-btn" data-mcat="all" aria-pressed="true" data-i18n="s10CatAll">全部</button>
+                  <button type="button" class="seg-btn" data-mcat="ecommerce" aria-pressed="false" data-i18n="s10CatEcom">跨境电商</button>
+                  <button type="button" class="seg-btn" data-mcat="ai" aria-pressed="false" data-i18n="s10CatAi">AI / App</button>
+                  <button type="button" class="seg-btn" data-mcat="brand" aria-pressed="false" data-i18n="s10CatBrand">品牌出海</button>
+                  <button type="button" class="seg-btn" data-mcat="multi" aria-pressed="false" data-i18n="s10CatMulti">多平台运营</button>
+                </div>
+                <button type="button" class="fig-table-btn" id="downloadCsvBtn" data-i18n="s10CsvBtn">导出 CSV ↓</button>
+              </div>
+            </div>
+            <div id="chart10b"></div>
+          </div>
+
+          <!-- Part C: Swiss Editorial Pricing Strip -->
+          <div class="page-full" id="pricingGrid" style="padding-top:var(--s-7);background:var(--paper);position:relative;z-index:2;">
+            <div class="controls-row" style="margin-bottom:var(--s-2);">
+              <div>
+                <p class="kicker" style="margin-bottom:var(--s-1);" data-i18n="pricingKicker">小规模验证 → 规模扩号</p>
+                <h3 class="h3-sub" data-i18n="pricingTitle">按账号规模灵活开通矩阵方案</h3>
+              </div>
+              <span class="mono-meta" data-i18n="pricingNote">所有方案均支持 7 大海外社媒与全套数据复盘</span>
+            </div>
+
+            <div class="pricing-grid">
+              <div class="plan-col">
+                <div>
+                  <span class="micro-upper" data-i18n="plan1Tag">方案 01 · 冷启动验证</span>
+                  <h4 class="h3-sub" style="margin-top:6px;" data-i18n="plan1Name">小规模验证版</h4>
+                  <div class="plan-price-row">
+                    <span class="plan-price num">¥2,980</span>
+                    <span class="mono-meta" data-i18n="plan1Unit">/ 月</span>
+                  </div>
+                  <p class="fig-text" data-i18n="plan1Sub">最多接入 10 个社媒账号（全平台通用）</p>
+                  <ul class="plan-list">
+                    <li data-i18n="plan1F1">7 大平台任意接入 10 个矩阵账号</li>
+                    <li data-i18n="plan1F2">营销助手自动输出周运营计划与爆款脚本</li>
+                    <li data-i18n="plan1F3">12 类视频模板 + 按账号隔离素材库</li>
+                    <li data-i18n="plan1F4">月/周/列表发布日历直发与分账号复盘报表</li>
+                  </ul>
+                </div>
+                <button type="button" class="cta-secondary" style="justify-content:center;" data-open-consult="pilot" data-i18n="plan1Btn">申请小规模验证开通 →</button>
+              </div>
+
+              <div class="plan-col plan-col--featured">
+                <div>
+                  <span class="micro-upper" style="color:var(--violet-ink);" data-i18n="plan2Tag">方案 02 · 主力推荐</span>
+                  <h4 class="h3-sub" style="margin-top:6px;" data-i18n="plan2Name">团队矩阵版</h4>
+                  <div class="plan-price-row">
+                    <span class="plan-price num">¥7,800</span>
+                    <span class="mono-meta" data-i18n="plan2Unit">/ 月</span>
+                  </div>
+                  <p class="fig-text" data-i18n="plan2Sub">最多接入 50 个社媒账号 · 多成员协同</p>
+                  <ul class="plan-list">
+                    <li data-i18n="plan2F1">最多 50 账号跨平台多成员协同（含权限隔离）</li>
+                    <li data-i18n="plan2F2">AI 智能筛选跳过真人贴，按爆款结构生成新片</li>
+                    <li data-i18n="plan2F3">支持 AI 数字人口播批量生产，免海外实拍</li>
+                    <li data-i18n="plan2F4">发后外链与置顶自动核查 + 异常风控自动暂停</li>
+                  </ul>
+                </div>
+                <button type="button" class="cta-primary" style="justify-content:center;" data-open-consult="team" data-i18n="plan2Btn">预约团队矩阵版演示 →</button>
+              </div>
+
+              <div class="plan-col">
+                <div>
+                  <span class="micro-upper" data-i18n="plan3Tag">方案 03 · 集团化出海</span>
+                  <h4 class="h3-sub" style="margin-top:6px;" data-i18n="plan3Name">百号集群 &amp; 独立设备版</h4>
+                  <div class="plan-price-row">
+                    <span class="plan-price" data-i18n="plan3Price">定制报价</span>
+                  </div>
+                  <p class="fig-text" data-i18n="plan3Sub">100+ 账号并发 · 可选实体 iPhone 一机一号托管</p>
+                  <ul class="plan-list">
+                    <li data-i18n="plan3F1">支持 99+ 账号同工作区并发与千次级日常活跃调度</li>
+                    <li data-i18n="plan3F2">可选配「一机一号」独立实体 iPhone 托管环境</li>
+                    <li data-i18n="plan3F3">高级诊断实时查看每块真机手机屏幕状态</li>
+                    <li data-i18n="plan3F4">专属顾问定制行业 AI 筛选规则与首月冷启规划</li>
+                  </ul>
+                </div>
+                <button type="button" class="cta-secondary" style="justify-content:center;" data-open-consult="cluster" data-i18n="plan3Btn">联系定制百号集群方案 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part D: FAQ Accordion -->
+          <div class="page-full" style="padding-top:var(--s-7);padding-bottom:var(--s-4);background:var(--paper);position:relative;z-index:2;">
+            <p class="kicker" style="margin-bottom:var(--s-1);" data-i18n="faqKicker">常见问题 · FAQ</p>
+            <h3 class="h3-sub" data-i18n="faqTitle">关于原创结构生成、账号安全与冷启动起步</h3>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-p1">
+                  <span class="faq-num num">01</span>
+                  <span data-i18n="faqQ1">Matrix 是把别人的爆款原片二次剪辑拿去混发吗？</span>
+                  <span class="faq-icon" aria-hidden="true">−</span>
+                </button>
+                <div class="faq-panel" id="faq-p1" data-i18n="faqA1">
+                  不是二次剪辑。当你在营销助手指定参考某个对标账号的近期作品时，AI 学习的是它的爆款题材、钩子节奏与叙事结构，并结合你的产品卖点生成全新的画面、字幕和英文标签；同时会自动跳过纯真人日记等不适合复用的帖子，彻底避免搬运降权。
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p2">
+                  <span class="faq-num num">02</span>
+                  <span data-i18n="faqQ2">几十上百个账号放在同一个后台，账号安全和数据隔离怎么做？</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-p2" hidden data-i18n="faqA2">
+                  系统在权限层面做了严格隔离，账号登录信息仅对本团队成员可见；素材库按「项目 - 账号 - 日期」规范归档防止多号混发同片。同时后台配备异常监测与自动暂停机制，一旦某账号遇到平台提示或风险征兆会立刻停止执行并在总览提醒；对安全性要求极高的客户（如谷音），还可选择一机一号的独立实体 iPhone 托管并随时查看实时手机屏幕。
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p3">
+                  <span class="faq-num num">03</span>
+                  <span data-i18n="faqQ3">没有海外实拍团队或出镜达人，能做欧美本地化短视频吗？</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-p3" hidden data-i18n="faqA3">
+                  可以。参考 LIFEFRIEND 美国女性健康案例，团队直接在后台结合 AI 数字人技术打造了 2 位医生专家号与 2 位不同年龄段的主妇人设号，无需联系海外实拍模特就累计发出 263 条科普短视频；视频模板中心亦内置开箱、腕表拆解、美妆对比、广告片等 12 类模板可直接替换商品生成。
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-p4">
+                  <span class="faq-num num">04</span>
+                  <span data-i18n="faqQ4">我们第一次尝试社媒矩阵，建议从多少个账号起步？</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel" id="faq-p4" hidden data-i18n="faqA4">
+                  建议先走小规模验证：挑选 1–2 个目标平台、先配置 5–10 个细分账号（例如拆出 3 个不同卖点或人设方向）。在总览里跑通「营销助手出计划 → 做内容 → 日历发布 → 日常暖号 → 数据复盘」的完整闭环，锁定跑出来的账号模型后，再复制扩号至 30–99 个规模。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon" role="contentinfo">
+    <div class="spread-container">
+      <div class="colophon-grid">
+        <div class="colophon-col">
+          <span class="logotype logotype--footer">
+            <span class="logotype-brand">matrix</span><span class="logotype-rule"></span><span class="logotype-title">Social Studio</span><span class="logotype-year">2026</span>
+          </span>
+          <span class="micro-upper" style="margin-top:var(--s-2);" data-i18n="footerSub">多平台社媒矩阵运营平台</span>
+        </div>
+        <div class="colophon-col">
+          <span class="micro-upper" data-i18n="footerCol2Title">覆盖海外平台</span>
+          <p data-i18n="footerCol2Text">TikTok · Instagram · X (Twitter) · YouTube · Facebook · Reddit · Threads 七大社媒统一台账、排期直发与复盘分析。</p>
+        </div>
+        <div class="colophon-col">
+          <span class="micro-upper" data-i18n="footerCol3Title">交互与无障碍特性</span>
+          <p data-i18n="footerCol3Text">10 组响应式 SVG 数据可视化、7 套 WCAG 2.2 AA 实时切换配色主题、中英双语切换、键盘快捷键（J / K / 1–0 / G）与 CSV 导出。</p>
+        </div>
+        <div class="colophon-col">
+          <span class="micro-upper" data-i18n="footerCol4Title">立即预约试运行</span>
+          <p data-i18n="footerCol4Text">从 5–10 个细分账号开启小规模验证，或定制百号集群与实体 iPhone 一机一号托管方案。</p>
+          <button type="button" class="fig-table-btn" style="align-self:flex-start;margin-top:4px;" data-open-consult="team" data-i18n="footerCta">预约演示 →</button>
+        </div>
+      </div>
+
+      <div class="colophon-bottom">
+        <span class="mono-meta" data-i18n="footerCopy">© 2026 Matrix Social Studio · 10 组客户实测矩阵全景展示</span>
+        <a href="#s01" class="back-top" data-i18n="backTop">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over 7-Theme Control Panel -->
+  <dialog id="themePanel" class="theme-panel" aria-labelledby="themePanelTitle">
+    <div class="theme-panel-inner" id="themePanelInner">
+      <div class="theme-panel-band">
+        <div class="theme-panel-band-left">
+          <span class="band-folio num">CP</span>
+          <h2 id="themePanelTitle" data-i18n="themeTitle">主题控制面板</h2>
+        </div>
+        <button type="button" class="band-btn" id="themePanelClose">
+          <span data-i18n="themeClose">关闭</span>
+          <span class="band-close-x" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="theme-panel-body">
+        <p class="mono-meta" data-i18n="themeMeta">色彩主题（WCAG 2.2 AA 对比度验证）</p>
+        <p class="theme-panel-lede" data-i18n="themeLede">即时重绘全站纸面、SVG 图表与交互控件，版式结构保持不变。</p>
+        <fieldset class="theme-list" id="themeList">
+          <legend class="sr-only">Color theme</legend>
+        </fieldset>
+      </div>
+
+      <div class="theme-panel-footer">
+        <button type="button" class="seg-btn" id="themeReset" data-i18n="themeReset">恢复默认</button>
+        <span class="mono-meta" id="themeStorageNote" data-i18n="themeSaved">已保存在本机</span>
+      </div>
+      <p id="themeStatus" role="status" aria-live="polite" class="sr-only"></p>
+    </div>
+  </dialog>
+
+  <!-- Slide-Over Demo & Consultation Booking Modal -->
+  <dialog id="consultModal" class="theme-panel" aria-labelledby="consultModalTitle">
+    <div class="theme-panel-inner" id="consultModalInner">
+      <div class="theme-panel-band">
+        <div class="theme-panel-band-left">
+          <span class="band-folio num">DEMO</span>
+          <h2 id="consultModalTitle" data-i18n="consultTitle">预约演示与试运行</h2>
+        </div>
+        <button type="button" class="band-btn" id="consultModalClose">
+          <span data-i18n="themeClose">关闭</span>
+          <span class="band-close-x" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="theme-panel-body">
+        <p class="mono-meta" data-i18n="consultMeta">Matrix Social Studio · 1 对 1 实机后台演示</p>
+        <p class="theme-panel-lede" data-i18n="consultLede">提交目标平台与预期账号规模，方案顾问将在 1 个工作日内为您安排真实后台操作演示与首月矩阵拆解建议。</p>
+
+        <form id="consultForm" class="form-stack" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="consultPlan" data-i18n="consultPlanLabel">意向开通方案</label>
+            <select id="consultPlan" class="form-select">
+              <option value="pilot" data-i18n="consultPlanOpt1">小规模验证版 (¥2,980/月 · 10 账号)</option>
+              <option value="team" selected data-i18n="consultPlanOpt2">团队矩阵版 (¥7,800/月 · 50 账号)</option>
+              <option value="cluster" data-i18n="consultPlanOpt3">百号集群 &amp; 独立设备定制版 (100+ 账号)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="consultScale" data-i18n="consultScaleLabel">预计账号规模</label>
+            <select id="consultScale" class="form-select">
+              <option value="5-10" data-i18n="consultScaleOpt1">5–10 个账号（小规模验证）</option>
+              <option value="15-30" selected data-i18n="consultScaleOpt2">15–30 个账号（垂直品类/人设矩阵）</option>
+              <option value="30-50" data-i18n="consultScaleOpt3">30–50 个账号（跨平台多区域扩张）</option>
+              <option value="99+" data-i18n="consultScaleOpt4">99+ 账号或需要实体 iPhone 托管</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label" data-i18n="consultPlatLabel">目标海外平台（可多选）</span>
+            <div class="seg-group" role="group" aria-label="Target networks">
+              <button type="button" class="seg-btn" data-platform-toggle="TikTok" aria-pressed="true">TikTok</button>
+              <button type="button" class="seg-btn" data-platform-toggle="Instagram" aria-pressed="true">Instagram</button>
+              <button type="button" class="seg-btn" data-platform-toggle="X (Twitter)" aria-pressed="false">X</button>
+              <button type="button" class="seg-btn" data-platform-toggle="YouTube" aria-pressed="false">YouTube</button>
+              <button type="button" class="seg-btn" data-platform-toggle="Facebook" aria-pressed="false">Facebook</button>
+              <button type="button" class="seg-btn" data-platform-toggle="Reddit" aria-pressed="false">Reddit</button>
+              <button type="button" class="seg-btn" data-platform-toggle="Threads" aria-pressed="false">Threads</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="consultName" data-i18n="consultNameLabel">您的称呼 / 品牌名称 *</label>
+            <input id="consultName" type="text" class="form-input" data-i18n-placeholder="consultNamePh" placeholder="例如：张明 · 某某出海品牌" required>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="consultContact" data-i18n="consultContactLabel">微信号 / 手机号或企业邮箱 *</label>
+            <input id="consultContact" type="text" class="form-input" data-i18n-placeholder="consultContactPh" placeholder="便于发送演示会议链接" required>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="consultNote" data-i18n="consultNoteLabel">产品品类或对标方向（选填）</label>
+            <textarea id="consultNote" class="form-textarea" data-i18n-placeholder="consultNotePh" placeholder="例如：希望用 15 个 TikTok 号推广 AI 设计 App，需要按账号隔离素材与日历直发。"></textarea>
+          </div>
+
+          <p class="form-error" id="consultError" role="alert"></p>
+
+          <button type="submit" class="cta-primary" style="justify-content:center;width:100%;" data-i18n="consultSubmit">提交演示预约 →</button>
+        </form>
+
+        <div id="consultSuccess" class="form-success" hidden>
+          <span class="micro-upper" style="color:var(--violet-ink);" data-i18n="consultOkTag">预约已收到</span>
+          <h3 class="h3-sub" data-i18n="consultOkTitle">我们已为您登记 1 对 1 演示需求</h3>
+          <p class="fig-text" id="consultSummaryText"></p>
+          <p class="body-single" style="font-size:13px;" data-i18n="consultOkDesc">方案顾问将在 1 个工作日内通过您预留的联系方式发送 Matrix 实机后台演示日程与首月矩阵规划草案。</p>
+          <button type="button" class="fig-table-btn" id="consultResetBtn" style="align-self:flex-start;" data-i18n="consultOkReset">继续提交其他需求</button>
+        </div>
+      </div>
+
+      <div class="theme-panel-footer">
+        <span class="mono-meta" data-i18n="consultFooterNote">数据隔离保障 · 仅用于演示联系</span>
+        <span class="mono-meta">Matrix Social Studio</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fullscreen Real Capture Lightbox -->
+  <dialog id="showcaseLightbox" class="center-modal center-modal--wide" aria-labelledby="lbTitle">
+    <div class="center-modal-head">
+      <div>
+        <strong id="lbTitle"></strong>
+        <p class="mono-meta" id="lbMeta" style="margin-top:2px;"></p>
+      </div>
+      <div class="center-modal-actions">
+        <button type="button" class="fig-table-btn" id="lbPrev" aria-label="Previous screenshot">←</button>
+        <button type="button" class="fig-table-btn" id="lbNext" aria-label="Next screenshot">→</button>
+        <button type="button" class="fig-table-btn" id="lbClose" data-i18n="modalClose">关闭</button>
+      </div>
+    </div>
+    <div class="lb-body">
+      <img id="lbImg" src="" alt="">
+    </div>
+  </dialog>
+
+  <!-- Full Client Case Breakdown Modal -->
+  <dialog id="caseBreakdownModal" class="center-modal" aria-labelledby="bdTitle">
+    <div class="center-modal-head">
+      <strong id="bdTitle"></strong>
+      <button type="button" class="fig-table-btn" id="bdClose" data-i18n="modalClose">关闭</button>
+    </div>
+    <div class="center-modal-body" id="bdBody"></div>
+  </dialog>
+
+  <!-- Finished Video Reel Storyboard & Production Preview Modal -->
+  <dialog id="reelPreviewModal" class="center-modal center-modal--wide" aria-labelledby="rmTitle">
+    <div class="center-modal-head">
+      <strong id="rmTitle"></strong>
+      <button type="button" class="fig-table-btn" id="rmClose" data-i18n="modalClose">关闭</button>
+    </div>
+    <div class="center-modal-body" id="rmBody"></div>
+  </dialog>
+
+  <div role="tooltip" id="tt" hidden>
+    <div class="tt-cat" id="ttCat"></div>
+    <div class="tt-val" id="ttVal"></div>
+    <div class="tt-sub" id="ttSub"></div>
+  </div>
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

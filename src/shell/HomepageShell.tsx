@@ -18,9 +18,14 @@ function ShellContent() {
   useLayoutEffect(() => {
     document.documentElement.dataset.homeVersion = version;
     document.documentElement.classList.toggle('dark', version === 'v1');
+  }, [version]);
+
+  useLayoutEffect(() => {
     document.title = version === 'v1'
       ? t('Matrix — 多平台社媒矩阵运营平台', 'Matrix — Multi-Platform Social Matrix Operations')
-      : t(`SocialOps — 首页 ${version} 尚未接入`, `SocialOps — Homepage ${version} not connected`);
+      : version === 'v3'
+        ? t('Matrix Social Studio — 多平台社媒矩阵运营平台', 'Matrix Social Studio — Multi-Platform Social Matrix Operations')
+        : t(`SocialOps — 首页 ${version} 尚未接入`, `SocialOps — Homepage ${version} not connected`);
   }, [version, lang]);
 
   return (

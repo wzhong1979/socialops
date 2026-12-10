@@ -17,6 +17,14 @@ export default defineConfig(() => {
   const network = {host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts};
 
   return {
+    build: {
+      rolldownOptions: {
+        input: {
+          shell: path.resolve(projectRoot, 'index.html'),
+          v3: path.resolve(projectRoot, 'src/homepages/v3/index.html'),
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
