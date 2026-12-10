@@ -8,19 +8,14 @@ import {defineConfig} from 'vite';
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig(() => {
-  const {CODESPACE_NAME, GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN} = process.env;
-  // Allow only this instance's port 3000 forwarding host, never all *.app hosts.
-  // Localhost names and IP addresses remain allowed by Vite's default policy.
-  const allowedHosts = CODESPACE_NAME && GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
-    ? [`${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`]
-    : [];
-  const network = {host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts};
+  const network = {host: '0.0.0.0', port: 3000, strictPort: true};
 
   return {
     build: {
       rolldownOptions: {
         input: {
           shell: path.resolve(projectRoot, 'index.html'),
+          v2: path.resolve(projectRoot, 'src/homepages/v2/index.html'),
           v3: path.resolve(projectRoot, 'src/homepages/v3/index.html'),
         },
       },

@@ -92,46 +92,13 @@
   outline-offset: -2px;
 }
 
-.so-homepage-loading, .so-homepage-placeholder {
+.so-homepage-loading {
   min-height: calc(100dvh - var(--so-switcher-h, 0px));
   margin: 0;
   padding: 64px 24px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
   color: #18181b;
   background: #f4f4f5;
-}
-
-.so-homepage-placeholder {
-  display: grid;
-  place-items: center;
-}
-
-.so-homepage-placeholder-card {
-  width: min(100%, 640px);
-  padding: 40px;
-  border: 1px solid #e4e4e7;
-  border-radius: 16px;
-  background: #fff;
-}
-
-.so-homepage-placeholder-label {
-  margin: 0 0 16px;
-  color: #52525b;
-  font-size: 14px;
-}
-
-.so-homepage-placeholder h1 {
-  margin: 0 0 20px;
-  font-size: clamp(24px, 4vw, 32px);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.so-homepage-placeholder p:last-child {
-  margin: 0;
-  color: #52525b;
-  font-size: 16px;
-  line-height: 1.75;
 }
 
 @media (max-width: 767px) {
@@ -144,5 +111,4 @@
   .so-switcher-brand, .so-switcher-desktop { display: none; }
   .so-switcher-mobile { display: inline; }
   .so-switcher-tab { padding: 5px 10px; }
-  .so-homepage-placeholder-card { padding: 28px 24px; }
 }

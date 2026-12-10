@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type SyntheticEvent } from 'react';
 import { useLanguage } from '../homepages/v1/i18n/LanguageContext';
 import { LOGIN_URL, WORKSPACE_URL } from '../shared/links';
 
@@ -8,7 +8,7 @@ export default function VersionHomepageFrame({ version }: { version: 'v2' | 'v3'
   const observer = useRef<MutationObserver | null>(null);
   useEffect(() => () => observer.current?.disconnect(), []);
 
-  const onLoad = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+  const onLoad = (event: SyntheticEvent<HTMLIFrameElement>) => {
     observer.current?.disconnect();
     const frame = event.currentTarget;
     const page = frame.contentDocument;

@@ -1,4 +1,5 @@
 SocialOps Phase 2 本地实现与验证
+历史快照：后续目标已改为纯静态 ChatGPT Site；本文的 Codespaces 启动计划及插槽状态不再代表当前实现，对应 devcontainer 和启动说明已移除。
 2026-12-10；本机 Windows；本报告替代准备快照中的候选架构和待授权状态。
 
 分支与提交

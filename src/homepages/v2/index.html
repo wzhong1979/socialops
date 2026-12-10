@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-home-version="v2">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matrix Social Studio — 多平台社媒矩阵运营平台</title>
+  <meta
+    name="description"
+    content="用一套系统，跑通 7 大海外社媒矩阵：AI 结构创作、按账号隔离排期发布、自然语言暖号与实体设备诊断，累计自然播放 15B+，托管 5,000+ 矩阵账号。"
+  />
+  <meta property="og:title" content="Matrix Social Studio — 多平台社媒矩阵运营平台" />
+  <meta
+    property="og:description"
+    content="用一套系统，跑通 7 大海外社媒矩阵：AI 结构创作、按账号隔离排期发布、自然语言暖号与实体设备诊断。"
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main">跳至主内容</a>
+
+  <header class="site-header" id="site-header" data-surface="sodium">
+    <div class="grid header-grid">
+      <a class="logo-link" id="header-logo-link" href="#/" aria-label="Matrix Social Studio — 返回首页"></a>
+
+      <nav class="main-nav" id="header-nav" aria-label="主导航"></nav>
+
+      <div class="header-actions-desktop">
+        <button type="button" class="btn-text u-anim t-micro" id="lang-toggle-desktop">(EN)</button>
+        <button type="button" class="btn-text u-anim t-micro" id="motion-toggle-desktop" aria-pressed="true">(动效: 开)</button>
+        <a class="btn-primary btn-sm t-small" id="header-cta" href="#/pricing"><span>预约演示</span></a>
+      </div>
+
+      <div class="menu-btn-wrap">
+        <button type="button" class="btn-text t-micro" id="lang-toggle-mobile">(EN)</button>
+        <button
+          type="button"
+          class="menu-btn t-small"
+          id="menu-open-btn"
+          aria-controls="menu"
+          aria-expanded="false"
+        >(菜单)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu" data-surface="sodium" aria-hidden="true" role="dialog" aria-modal="true" aria-label="导航菜单">
+    <div class="menu-overlay-top">
+      <div class="grid header-grid">
+        <a class="logo-link" id="menu-logo-link" href="#/" aria-label="Matrix Social Studio"></a>
+        <div class="menu-btn-wrap">
+          <button type="button" class="menu-btn t-small" id="menu-close-btn">(关闭)</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <nav class="col-full menu-overlay-links" id="menu-nav" aria-label="移动端主导航"></nav>
+    </div>
+    <div class="grid menu-overlay-footer">
+      <div class="col-full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+        <a class="btn-primary t-small" id="menu-cta" href="#/pricing"><span>预约演示</span></a>
+        <button type="button" class="btn-text u-anim t-micro" id="motion-toggle-mobile" aria-pressed="true">(动效: 开)</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="so-integration-links" aria-label="SocialOps workbench">
+    <a href="/saas/" target="_top" data-so-workbench>进入工作台 →</a>
+    <a href="/saas/login.html" target="_top" data-so-login>登录工作台</a>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer" id="site-footer" data-surface="ink"></footer>
+
+  <button type="button" class="top-btn t-micro u-anim" id="top-btn" data-surface="sodium" aria-label="返回页面顶部">(顶部)</button>
+  <div id="tip" class="t-micro" role="tooltip" aria-hidden="true"></div>
+  <canvas id="trail-canvas" aria-hidden="true"></canvas>
+  <canvas id="wipe-canvas" aria-hidden="true"></canvas>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

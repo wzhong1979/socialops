@@ -1,6 +1,5 @@
-import UnavailableHomepage from '../../shell/UnavailableHomepage';
+import VersionHomepageFrame from '../../shell/VersionHomepageFrame';
 
-// Replace this slot only after the actual source and import scope are confirmed.
 export default function App() {
-  return <UnavailableHomepage version="v2" />;
+  return <VersionHomepageFrame version="v2" />;
 }

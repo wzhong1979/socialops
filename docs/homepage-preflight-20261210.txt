@@ -1,5 +1,5 @@
 SocialOps 三版首页集成预检（准备阶段，尚未实施架构或交互变更）
-历史快照：本报告记录首次准备阶段；随后收到 Phase 2 架构与公开导入授权，最新状态见 homepage-phase2-20261210.txt 与 codespaces-startup.txt。
+历史快照：本报告记录首次准备阶段；后续收到正式架构、真实来源和公开导入授权，发布目标也已改为纯静态 ChatGPT Site，不再采用本文的 Codespaces 计划。
 时间：2026-12-10，Asia/Shanghai；机器：本机 Windows。
 
 1. 可复核结论
